@@ -15,9 +15,9 @@ Proyek ini merupakan Tugas Besar Analisis Kompleksitas Algoritma. Seluruh perhit
 
 ## 🌐 Website
 
-**[fibonacci-aka.vercel.app](https://fibonacci-aka.vercel.app)**
+**[Buka website — fibonacci-aka.vercel.app](https://fibonacci-aka.vercel.app)**
 
-Aplikasi dapat digunakan langsung melalui peramban tanpa mengunduh repository atau melakukan instalasi.
+Laboratorium interaktif untuk membandingkan waktu eksekusi dan kompleksitas algoritma Fibonacci iteratif dan rekursif, serta menguji kecocokan model Fibonacci terhadap data kependudukan Jawa Barat dari BPS menggunakan MAE dan MAPE. Aplikasi dapat diakses langsung melalui peramban tanpa instalasi.
 
 <a id="uji"></a>
 ## 📊 Laboratorium
