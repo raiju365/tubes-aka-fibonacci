@@ -124,9 +124,9 @@ article small { font: max(12px, .95vw) var(--mono); color: var(--muted) }
 .definition > *, .comparison article { width: 50% }
 .definition p { padding-left: var(--gutter) }
 .formula { font: italic clamp(23px, 3.25vw, 78px)/1.15 var(--serif); letter-spacing: -.04em; color: var(--accent) }
-.comparison { display: flex; border-block: 1px solid var(--line); padding-block: var(--space) }
-.comparison article { display: flex; flex-direction: column; gap: 1.6dvh; padding: 0 var(--gutter) 0 0 }
-.comparison article + article { padding: 0 0 0 var(--gutter) }
+.comparison { display: flex; border-block: 1px solid var(--line) }
+.comparison article { display: flex; flex-direction: column; gap: 1.6dvh; padding: var(--space) var(--gutter) var(--space) 0 }
+.comparison article + article { padding: var(--space) 0 var(--space) var(--gutter) }
 .comparison dl { display: flex; align-items: baseline; gap: .65em; margin: auto 0 0 }
 .comparison dt { font-size: .85em; color: var(--muted) }
 .comparison dd { font: 1.35em var(--serif); margin: 0 }
