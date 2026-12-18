@@ -24,7 +24,7 @@
     <span class="course">Analisis Kompleksitas Algoritma</span>
     <nav aria-label="Utama"><a href="#lab">Laboratorium</a><a href="#dataset">Dataset</a><a href="#metode">Metode</a></nav>
     <div class="tools">
-      <a class="github" href="https://github.com/raiju365/tubes-aka-fibonacci/tree/website" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="github" href="https://github.com/raiju365/tubes-aka-fibonacci/tree/website" target="_blank" rel="noopener">GitHub</a>
       <button id="fullscreen" hidden title="Layar penuh" aria-label="Layar penuh"><svg class="ico"><use id="screenIcon" href="#expand"/></svg></button>
     </div>
   </div>
@@ -74,7 +74,7 @@
         <div class="preset" aria-label="Pilihan cepat">
           <button type="button">5</button><button type="button">10</button><button type="button">20</button><button type="button">30</button><button type="button">35</button>
         </div>
-        <button class="primary" id="run"><span>Jalankan uji</span><span class="arrow" aria-hidden="true">→</span></button>
+        <button class="primary" id="run"><span>Jalankan uji</span></button>
         <small id="mode"></small>
       </div>
     </form>
@@ -102,21 +102,45 @@
     <p id="source"></p>
     <div id="pending">
       <h3>Bagaimana data akan digunakan?</h3>
-      <p>Setiap baris akan memuat wilayah, tahun, jumlah penduduk, dan indeks Fibonacci. Pilih satu baris untuk mengisi indeks pengujian. Sambil menunggu data resmi, kamu bisa memasukkan indeks sendiri di Laboratorium.</p>
+      <p>Pilih baris wilayah dan tahun untuk mengisi indeks Fibonacci. Selama data belum tersedia, masukkan indeks langsung di Laboratorium.</p>
     </div>
     <div id="dataView" hidden>
       <p>Pilih satu baris untuk menguji Fibonacci dengan indeks n yang disediakan tim data. Jumlah penduduk ditampilkan sebagai konteks.</p>
       <div class="scroll"><table><thead><tr><th>Wilayah</th><th>Tahun</th><th>Penduduk</th><th>n</th><th>Pengujian</th></tr></thead><tbody id="population"></tbody></table></div>
     </div>
-    <a class="primary" href="#lab">Kembali ke laboratorium →</a>
+    <a class="primary" href="#lab">Kembali ke laboratorium</a>
   </section>
   <section id="metode" class="sheet" hidden>
-    <h2>Metode pengujian</h2>
-    <p>F(0) = 0 dan F(1) = 1. Mulai dari n = 2, setiap bilangan adalah jumlah dua bilangan sebelumnya. Contohnya, F(5) = 3 + 2 = 5.</p>
-    <h3 class="dot">Iteratif</h3><p>Perulangan menyimpan dua nilai terakhir. Waktunya Θ(n) dan ruang tambahannya Θ(1).</p>
-    <h3 class="dot rec">Rekursif</h3><p>Rekursi langsung memanggil F(n − 1) dan F(n − 2) berulang kali tanpa menyimpan hasil. Waktunya Θ(φⁿ), dengan φ ≈ 1,618, dan kedalaman tumpukannya Θ(n). Karena pertumbuhannya cepat, indeks dibatasi hingga 35.</p>
-    <h3>Memahami grafik</h3><p>Sumbu horizontal menunjukkan indeks n. Sumbu vertikal menunjukkan waktu dalam milidetik (ms). Untuk setiap indeks, aplikasi memanaskan kedua fungsi lalu mengukur beberapa pemanggilan dengan performance.now(). Nilai yang ditampilkan adalah median dari tiga rata-rata per pemanggilan. Waktu yang sangat kecil bisa tampak berimpit dengan nol. Perangkat, optimasi peramban, dan aplikasi lain dapat memengaruhi hasil.</p>
-    <a class="primary" href="#lab">Coba pengujian →</a>
+    <div class="method-heading">
+      <h2>Metode pengujian</h2>
+      <a class="primary" href="#lab">Coba pengujian</a>
+    </div>
+    <div class="definition">
+      <div class="formula">F(n) = F(n − 1) + F(n − 2)</div>
+      <p>Deret dimulai dari F(0) = 0 dan F(1) = 1. Setiap suku berikutnya adalah jumlah dua suku sebelumnya. Contohnya, F(5) = 3 + 2 = 5.</p>
+    </div>
+    <div class="topics" role="group" aria-label="Pilih topik">
+      <label><input type="radio" name="topic" id="iterTopic" checked>Iteratif</label>
+      <label><input type="radio" name="topic" id="recTopic">Rekursif</label>
+      <label><input type="radio" name="topic" id="plotTopic">Grafik</label>
+    </div>
+    <div class="comparison">
+      <article>
+        <h3 class="dot">Iteratif</h3>
+        <p>Setiap putaran menjumlahkan dua nilai terakhir. Algoritma cukup menyimpan kedua nilai tersebut untuk melanjutkan perhitungan.</p>
+        <dl><dt>Waktu</dt><dd>Θ(n)</dd><dt>Ruang tambahan</dt><dd>Θ(1)</dd></dl>
+      </article>
+      <article>
+        <h3 class="dot rec">Rekursif</h3>
+        <p>Setiap pemanggilan menghitung F(n − 1) dan F(n − 2) tanpa menyimpan hasilnya. Jumlah panggilan tumbuh cepat (φ ≈ 1,618), sehingga n dibatasi hingga 35.</p>
+        <dl><dt>Waktu</dt><dd>Θ(φⁿ)</dd><dt>Ruang tumpukan</dt><dd>Θ(n)</dd></dl>
+      </article>
+    </div>
+    <div class="reading">
+      <h3>Membaca grafik</h3>
+      <p>Sumbu horizontal menunjukkan indeks n, sedangkan sumbu vertikal menunjukkan waktu dalam milidetik. Jika garis berimpit dengan nol, lihat nilai rinci di tabel.</p>
+      <p>Setelah pemanasan, aplikasi mengukur waktu dengan <code>performance.now()</code>. Setiap titik menunjukkan median dari tiga rata-rata waktu per pemanggilan. Hasil dapat berubah sesuai perangkat dan beban sistem.</p>
+    </div>
   </section>
 </main>
 </body>
