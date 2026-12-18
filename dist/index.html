@@ -22,7 +22,11 @@
 <header>
   <div class="wrap bar">
     <span class="course">Analisis Kompleksitas Algoritma</span>
-    <nav aria-label="Utama"><a href="#lab">Laboratorium</a><a href="#dataset">Dataset</a><a href="#metode">Metode</a></nav>
+    <nav aria-label="Utama" id="navigation">
+      <a href="#lab" aria-current="page"><span aria-hidden="true">01</span>Laboratorium</a>
+      <a href="#dataset"><span aria-hidden="true">02</span>Dataset</a>
+      <a href="#metode"><span aria-hidden="true">03</span>Metode</a>
+    </nav>
     <div class="tools">
       <a class="github" href="https://github.com/raiju365/tubes-aka-fibonacci/tree/website" target="_blank" rel="noopener">GitHub</a>
       <button id="fullscreen" hidden title="Layar penuh" aria-label="Layar penuh"><svg class="ico"><use id="screenIcon" href="#expand"/></svg></button>
@@ -88,7 +92,7 @@
         </div>
         <div class="legend"><span>Iteratif</span><span>Rekursif</span><small id="extent"></small></div>
         <div id="plot"><svg id="graph" role="img" aria-label="Grafik waktu rata-rata per pemanggilan dalam milidetik. Nilai lengkap ada di tampilan tabel."></svg><div id="tip" hidden></div></div>
-        <div id="tableWrap" hidden tabindex="0"><table><thead><tr><th>n</th><th>F(n)</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div id="tableWrap" hidden tabindex="0" aria-label="Hasil pengujian"><table><thead><tr><th>n</th><th>F(n)</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th></tr></thead><tbody id="rows"></tbody></table></div>
         <div id="status" role="status"></div>
       </div>
     <div class="metrics">
@@ -106,7 +110,7 @@
     </div>
     <div id="dataView" hidden>
       <p>Pilih satu baris untuk menguji Fibonacci dengan indeks n yang disediakan tim data. Jumlah penduduk ditampilkan sebagai konteks.</p>
-      <div class="scroll"><table><thead><tr><th>Wilayah</th><th>Tahun</th><th>Penduduk</th><th>n</th><th>Pengujian</th></tr></thead><tbody id="population"></tbody></table></div>
+      <div class="scroll" tabindex="0" aria-label="Data kependudukan"><table><thead><tr><th>Wilayah</th><th>Tahun</th><th>Penduduk</th><th>n</th><th>Pengujian</th></tr></thead><tbody id="population"></tbody></table></div>
     </div>
     <a class="primary" href="#lab">Kembali ke laboratorium</a>
   </section>

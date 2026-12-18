@@ -112,6 +112,7 @@
 
   function render() {
     const last = results.at(-1);
+    $('lab').removeAttribute('data-return');
     $('index').textContent = 'F(' + last.n + ')';
     $('extent').textContent = last.n ? 'n = 0 – ' + last.n : 'n = 0';
     $('value').textContent = format(last.value);
@@ -232,25 +233,73 @@
       button.onclick = () => {
         select(item.n);
         location.hash = 'lab';
+        navigate();
         $('run').focus({ preventScroll: true });
       };
       cell.append(button);
     }
   }
 
+  const pages = ['lab', 'dataset', 'metode'];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activePage = null;
+  let finishTransition = null;
+
   function navigate() {
-    const pages = ['lab', 'dataset', 'metode'];
     const name = location.hash.slice(1);
     const current = pages.includes(name) ? name : 'lab';
-    pages.forEach(id => $(id).hidden = current !== id);
+    if (activePage === current) return;
+
+    // Resolve a previous transition before a rapid click or browser Back.
+    finishTransition?.();
+    const previous = activePage;
+    const incoming = $(current);
+    const outgoing = previous && $(previous);
+    const index = pages.indexOf(current);
+    activePage = current;
+    const moving = outgoing && !reducedMotion.matches && incoming.animate;
+
+    $('navigation').style.setProperty('--offset', (index * 100) + '%');
     document.querySelectorAll('nav a').forEach(link => {
       if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    pages.forEach(id => {
+      $(id).inert = id !== current;
+      $(id).hidden = id !== current && !(moving && id === previous);
+    });
     if (current === 'dataset') loadPopulation();
-    $(current).scrollTop = 0;
-    if (current === 'lab') drawGraph();
+    if (current === 'lab') {
+      if (previous) incoming.setAttribute('data-return', '');
+      drawGraph();
+    }
+    if (!moving) return;
+
+    // The next sheet opens from the selected side while the old one recedes.
+    const forward = index > pages.indexOf(previous);
+    const timing = { duration: 380, easing: 'cubic-bezier(.22,.72,.24,1)' };
+    incoming.style.zIndex = '1';
+    const reveal = incoming.animate([
+      { clipPath: forward ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' },
+      { clipPath: 'inset(0 0 0 0)' }
+    ], timing);
+    const retreat = outgoing.animate([
+      { transform: 'translateX(0)', opacity: 1 },
+      { transform: forward ? 'translateX(-3%)' : 'translateX(3%)', opacity: .55 }
+    ], { ...timing, fill: 'forwards' });
+
+    finishTransition = () => {
+      reveal.onfinish = null;
+      outgoing.hidden = true;
+      incoming.style.zIndex = '';
+      retreat.cancel();
+      reveal.cancel();
+      finishTransition = null;
+    };
+    reveal.onfinish = finishTransition;
   }
+
+  reducedMotion.addEventListener?.('change', () => finishTransition?.());
 
   $('number').oninput = e => select(e.target.valueAsNumber, false);
   $('range').oninput = e => select(e.target.valueAsNumber);
