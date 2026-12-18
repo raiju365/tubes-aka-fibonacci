@@ -1,4 +1,4 @@
-![FiboLab · Analisis Kompleksitas Algoritma](.github/assets/fibolab.svg)
+![Fibonacci · Analisis Kompleksitas Algoritma](.github/assets/fibonacci.svg)
 
 <p align="center">
   <a href="#mulai"><strong>Mulai cepat</strong></a> &nbsp; · &nbsp;
@@ -7,7 +7,7 @@
   <a href="#tim"><strong>Ruang tim</strong></a>
 </p>
 
-**FiboLab** memperlihatkan bagaimana waktu eksekusi dua algoritma berubah saat indeks Fibonacci bertambah. Keduanya menghasilkan bilangan yang sama, tetapi berapa lama waktu yang dibutuhkan masing-masing untuk menghitungnya?
+**Laboratorium Fibonacci** memperlihatkan bagaimana waktu eksekusi dua algoritma berubah saat indeks Fibonacci bertambah. Keduanya menghasilkan bilangan yang sama, tetapi berapa lama waktu yang dibutuhkan masing-masing untuk menghitungnya?
 
 Proyek ini dikembangkan untuk Tugas Besar Analisis Kompleksitas Algoritma. Seluruh pengukuran berlangsung langsung di peramban.
 
@@ -18,9 +18,11 @@ Proyek ini dikembangkan untuk Tugas Besar Analisis Kompleksitas Algoritma. Selur
 <a id="mulai"></a>
 ## 🚀 Mulai cepat
 
-[**Unduh FiboLab (.zip)**](https://github.com/raiju365/tubes-aka-fibonacci/archive/refs/heads/website.zip), ekstrak berkasnya, lalu buka [`dist/index.html`](dist/index.html) di peramban. Mode demo dapat berjalan tanpa instalasi tambahan.
+[**Unduh proyek (.zip)**](https://github.com/raiju365/tubes-aka-fibonacci/archive/refs/heads/website.zip), ekstrak berkasnya, lalu buka [`dist/index.html`](dist/index.html) di peramban. Mode demo dapat berjalan tanpa instalasi tambahan.
 
-Saat halaman terbuka, FiboLab otomatis menguji indeks 0 hingga 30. Jika pengujian selesai, kartu **Hasil Fibonacci** akan menampilkan **F(30) = 832.040**.
+Gunakan ikon layar penuh di kanan atas untuk menampilkan grafik saat presentasi. Tekan **Esc** untuk kembali jika peramban mendukung mode ini.
+
+Saat halaman terbuka, aplikasi otomatis menguji indeks 0 hingga 30. Jika pengujian selesai, bagian **Hasil** akan menampilkan **F(30) = 832.040**.
 
 <details>
 <summary><strong>Menjalankan proyek melalui Git dan server lokal</strong></summary>
@@ -35,7 +37,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Di Windows, gunakan `py -m http.server 8000 --bind 127.0.0.1` jika perintah `python` tidak tersedia.
 
-Buka [FiboLab di peramban](http://127.0.0.1:8000/dist/). Untuk menghentikan server, tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> di terminal.
+Buka [aplikasi di peramban](http://127.0.0.1:8000/dist/). Untuk menghentikan server, tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> di terminal.
 
 </details>
 
@@ -44,7 +46,7 @@ Buka [FiboLab di peramban](http://127.0.0.1:8000/dist/). Untuk menghentikan serv
 
 Coba mulai dari **n = 10**, lalu ulangi dengan **n = 30**. Perhatikan perubahan waktu eksekusi kedua algoritma saat indeks bertambah.
 
-| Langkah | Cara menggunakan FiboLab |
+| Langkah | Cara menggunakan aplikasi |
 | :--- | :--- |
 | **01 · Tentukan indeks** | Masukkan bilangan bulat dari 0 hingga 35. Gunakan kolom angka, penggeser, atau tombol pilihan cepat. Tombol ↺ mengembalikan indeks ke 30. |
 | **02 · Jalankan uji** | Klik **Jalankan uji**. Aplikasi mengukur kedua algoritma untuk setiap indeks dari 0 hingga nilai yang dipilih. |
@@ -79,7 +81,7 @@ Deret Fibonacci dimulai dari **F(0) = 0** dan **F(1) = 1**. Setiap suku berikutn
 | **Iteratif** | Memperbarui dua nilai terakhir pada setiap putaran. | Θ(n) | Θ(1) |
 | **Rekursif** | Menghitung F(n − 1) dan F(n − 2) tanpa menyimpan hasil sebelumnya. | Θ(φⁿ) | Θ(n) |
 
-Nilai φ sekitar 1,618. Pada rekursi langsung, satu nilai dapat dihitung berkali-kali. Misalnya, saat menghitung F(5), kedua cabang rekursi membutuhkan F(3). Pengulangan ini membuat jumlah pemanggilan fungsi meningkat pesat. Karena itu, FiboLab membatasi pengujian hingga **n = 35**.
+Nilai φ sekitar 1,618. Pada rekursi langsung, satu nilai dapat dihitung berkali-kali. Misalnya, saat menghitung F(5), kedua cabang rekursi membutuhkan F(3). Pengulangan ini membuat jumlah pemanggilan fungsi meningkat pesat. Karena itu, aplikasi membatasi pengujian hingga **n = 35**.
 
 <details>
 <summary><strong>Bagaimana satu titik pada grafik dihitung?</strong></summary>

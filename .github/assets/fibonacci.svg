@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Fibonacci</title>
+  <desc id="desc">Analisis Kompleksitas Algoritma. Spiral Fibonacci tersusun dari busur seperempat lingkaran dalam persegi bersisi 1, 1, 2, 3, 5, dan 8.</desc>
+  <rect width="1200" height="300" fill="#eeeee4"/>
+  <g font-family="Georgia, serif" fill="#23241e">
+    <text x="55" y="163" font-size="128" font-style="italic" letter-spacing="-5">Fibonacci</text>
+    <text x="65" y="226" font-family="Arial, sans-serif" font-size="29">Analisis Kompleksitas Algoritma</text>
+  </g>
+  <g transform="translate(698 30)">
+    <path d="M0 0H390V240H0Z M240 0V240 M240 150H390 M300 150V240 M240 180H300 M270 150V180" fill="none" stroke="#82948e" stroke-width="1.5"/>
+    <path d="M0 240 A240 240 0 0 1 240 0 A150 150 0 0 1 390 150 A90 90 0 0 1 300 240 A60 60 0 0 1 240 180 A30 30 0 0 1 270 150 A30 30 0 0 1 300 180" stroke="#c6411f" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <g fill="#23241e" font-family="monospace" font-size="24">
+      <text x="14" y="32">8</text><text x="360" y="32">5</text>
+      <text x="370" y="233" font-size="18">3</text><text x="243" y="237" font-size="14">2</text>
+    </g>
+    <circle cx="0" cy="240" r="7" fill="#c6411f"/>
+    <circle cx="300" cy="180" r="5" fill="#c6411f"/>
+  </g>
+</svg>

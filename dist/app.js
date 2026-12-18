@@ -9,33 +9,6 @@
   let results = [];
   let running = false;
 
-  // Draw a spiral surface with closely spaced cross sections.
-  function drawSpiral() {
-    const canvas = document.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.translate(625, 399);
-    ctx.rotate(-0.26);
-    for (let i = 0; i < 525; i++) {
-      const t = (i - 524) / 36;
-      const angle = t + 0.48;
-      const radius = 438 * Math.exp(.285 * t);
-      const tube = .495 * radius;
-      const intensity = Math.min(1, radius / 85);
-      ctx.beginPath();
-      for (let j = 0; j <= 160; j++) {
-        const a = Math.PI * j / 80;
-        const r = radius + tube * Math.cos(a);
-        const x = r * Math.cos(angle) - tube * Math.sin(a) * .24;
-        const y = .76 * r * Math.sin(angle) + tube * Math.sin(a) * .67;
-        ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = 'rgba(247,80,9,' + (.65 * intensity) + ')';
-      ctx.lineWidth = Math.max(.6, 1.85 * intensity);
-      ctx.stroke();
-    }
-  }
-
   // Standalone preview until both functions from core.js are available.
   function demoIterative(n) {
     let a = 0, b = 1;
@@ -102,6 +75,7 @@
     if (running || !$('settings').reportValidity()) return;
     const limit = $('number').valueAsNumber;
     running = true;
+    $('settings').setAttribute('aria-busy', true);
     $('run').disabled = true;
     $('export').disabled = true;
     $('run').querySelector('span').textContent = 'Mengukur…';
@@ -123,6 +97,7 @@
       $('status').textContent = error.message + (results.length ? ' Hasil sebelumnya tetap ditampilkan.' : '');
     } finally {
       running = false;
+      $('settings').setAttribute('aria-busy', false);
       $('run').disabled = false;
       $('export').disabled = !results.length;
       $('run').querySelector('span').textContent = 'Jalankan uji';
@@ -145,6 +120,12 @@
     $('rows').replaceChildren();
     for (const r of results) appendRow($('rows'), [r.n, format(r.value), time(r.iter), time(r.recur)]);
     $('tableWrap').scrollTop = 0;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const id of ['value', 'iter', 'recur']) {
+        $(id).animate?.([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 320, easing: 'ease-out' });
+      }
+    }
     drawGraph();
   }
 
@@ -161,20 +142,21 @@
     const right = width - 18, bottom = height - 29, top = 23;
     const x = n => last ? left + n * (right - left) / last : (left + right) / 2;
     const y = ms => bottom - ms / (4 * step) * (bottom - top);
-    const teal = 'var(--teal)', orange = 'var(--orange)';
-    let svg = '<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#ff651f" stop-opacity=".24"/><stop offset="1" stop-color="#ff651f" stop-opacity=".015"/></linearGradient></defs>';
-    svg += '<g fill="#666a64" font-size="11.5" font-family="monospace"><text x="0" y="10">ms</text>';
-    for (let i = 0; i <= 4; i++) {
+    const teal = 'var(--teal)', orange = 'var(--accent)';
+    let svg = '<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#d44a24" stop-opacity=".24"/><stop offset="1" stop-color="#d44a24" stop-opacity=".015"/></linearGradient></defs>';
+    svg += '<g fill="#666a64" font-size="12" font-family="monospace"><text x="0" y="10">ms</text>';
+    for (let i = 0; i <= 4; i += height < 155 ? 2 : 1) {
       const pos = y(step * i);
-      svg += `<path d="M${left} ${pos}H${right}" stroke="#dfe1dc" stroke-dasharray="4 4"/>
+      svg += `<path d="M${left} ${pos}H${right}" stroke="#c9c8bf" stroke-dasharray="4 4"/>
         <text x="${left - 11}" y="${pos + 4}" text-anchor="end">${format(step * i)}</text>`;
     }
-    const stride = [1, 2, 5, 10, 20, 35].find(v => last / v <= (right - left) / 32);
+    const stride = [1, 2, 5, 10, 20, 35].find(v => last / v <= (right - left) / 36) || 35;
     for (let n = 0; n <= last; n++) {
       if (n !== last && (n % stride || (n && last - n < stride * .7))) continue;
       svg += `<text x="${x(n)}" y="${height - 6}" text-anchor="middle">${n}</text>`;
     }
     svg += '</g>';
+    svg += '<g class="series">';
     for (const [key, color] of [['recur', orange], ['iter', teal]]) {
       const path = results.map(r => x(r.n) + ' ' + y(r[key])).join(' L');
       if (key === 'recur') svg += `<path d="M${path} V${bottom} H${x(0)} Z" fill="url(#fill)"/>`;
@@ -184,7 +166,7 @@
         svg += `<circle cx="${x(r.n)}" cy="${y(r[key])}" r="${r.n === last ? 5 : 3}" fill="${color}" stroke="white" stroke-width="1.4"/>`;
       }
     }
-    graph.innerHTML = svg + '<path id="guide" stroke="#777" stroke-dasharray="3 4"/>';
+    graph.innerHTML = svg + '</g><path id="guide" stroke="#777" stroke-dasharray="3 4"/>';
     const tip = $('tip');
     tip.hidden = true;
     graph.onpointermove = graph.onpointerdown = event => {
@@ -217,7 +199,7 @@
     const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'fibolab-' + (demo ? 'demo-' : '') + results.at(-1).n + '.csv';
+    a.download = 'fibonacci-' + (demo ? 'demo-' : '') + results.at(-1).n + '.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -227,11 +209,13 @@
     const data = window.FibonacciData;
     $('population').replaceChildren();
     $('dataView').hidden = true;
+    $('pending').hidden = false;
     if (!Array.isArray(data?.rows) || !data.rows.length) {
       $('source').textContent = 'Dataset belum tersedia. Halaman ini akan menampilkan data kependudukan setelah tim menghubungkan data.js.';
       return;
     }
     $('source').textContent = data.source ? 'Sumber • ' + data.source : 'Sumber belum dicantumkan oleh tim data.';
+    $('pending').hidden = true;
     $('dataView').hidden = false;
     for (const item of data.rows) {
       if (!item) continue;
@@ -264,7 +248,7 @@
       else link.removeAttribute('aria-current');
     });
     if (current === 'dataset') loadPopulation();
-    window.scrollTo(0, 0);
+    $(current).scrollTop = 0;
     if (current === 'lab') drawGraph();
   }
 
@@ -281,8 +265,40 @@
   window.addEventListener('hashchange', navigate);
   window.addEventListener('fibonacci-data-ready', loadPopulation);
   new ResizeObserver(drawGraph).observe($('plot'));
+  // Keep the instrument at a fixed scale where the browser permits it.
+  const preventZoom = event => {
+    if (event.cancelable) event.preventDefault();
+  };
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey) preventZoom(event);
+  }, { passive: false });
+  window.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && ['+', '=', '-', '0', '_'].includes(event.key)) preventZoom(event);
+  });
+  window.addEventListener('gesturestart', preventZoom, { passive: false });
+  window.addEventListener('gesturechange', preventZoom, { passive: false });
+
+  if (document.fullscreenEnabled) {
+    const toggle = $('fullscreen');
+    toggle.hidden = false;
+    toggle.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        toggle.title = 'Layar penuh tidak tersedia';
+      }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      const full = Boolean(document.fullscreenElement);
+      toggle.title = full ? 'Keluar dari layar penuh' : 'Layar penuh';
+      toggle.setAttribute('aria-label', toggle.title);
+      $('screenIcon').setAttribute('href', full ? '#shrink' : '#expand');
+    });
+  }
+
   select(30);
   navigate();
-  drawSpiral();
+
   run();
 })();
