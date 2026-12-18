@@ -49,31 +49,38 @@
       <button class="primary" id="run"><span>Jalankan uji</span></button>
     </form>
     <div class="pane lab-view">
-      <figure id="startHint">
-        <div class="illustration" aria-hidden="true"><svg id="spiral" fill="none"></svg></div>
-        <figcaption>
-          <div class="formula">F(n) = F(n − 1) + F(n − 2)</div>
-          <p>F(0) = 0 &nbsp; dan &nbsp; F(1) = 1</p>
-        </figcaption>
-      </figure>
-      <div id="report" hidden>
-        <div class="toolbar">
-          <h2>Waktu eksekusi</h2>
+      <div id="report">
+        <div class="toolbar" id="reportTools" hidden>
+          <h2 id="reportTitle">Waktu eksekusi</h2>
           <div class="actions">
             <div class="switch" id="viewSwitch">
-              <button id="graphBtn" aria-pressed="true">Grafik</button>
+              <button id="spiralBtn" aria-pressed="true">Spiral</button>
+              <button id="graphBtn" aria-pressed="false">Grafik</button>
               <button id="tableBtn" disabled aria-pressed="false">Tabel</button>
               <span class="marker" aria-hidden="true"></span>
             </div>
             <button id="export" disabled>Unduh CSV</button>
           </div>
         </div>
+        <figure id="startHint">
+          <div class="illustration" aria-hidden="true">
+            <svg id="spiral" viewBox="-375 -325 750 650" fill="none">
+              <title>Ukuran dan jumlah lilitan mengikuti nilai Fibonacci pada skala logaritmik.</title>
+              <circle id="origin" r="6" fill="currentColor"/>
+              <g id="ribs" stroke="currentColor"></g>
+            </svg>
+          </div>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <div class="formula" id="equation"></div>
+            <p id="addition"></p>
+          </figcaption>
+        </figure>
         <div id="resultsPager" hidden>
           <span aria-live="polite"></span>
           <button type="button">Sebelumnya</button>
           <button type="button">Berikutnya</button>
         </div>
-        <div id="plot">
+        <div id="plot" hidden>
           <svg id="graph" role="img" aria-label="Waktu per pemanggilan dalam milidetik menurut indeks. Nilai lengkap tersedia di tabel."></svg>
           <div id="tip" hidden></div>
         </div>
@@ -84,7 +91,7 @@
             <tbody id="rows"></tbody>
           </table>
         </div>
-        <div class="metrics" aria-live="polite">
+        <div class="metrics" id="summary" aria-live="polite" hidden>
           <article><h3>Hasil <span id="index"></span></h3><strong id="value"></strong></article>
           <article data-series="iter"><h3>Iteratif (ms)</h3><strong id="iter"></strong></article>
           <article data-series="recur"><h3>Rekursif (ms)</h3><strong id="recur"></strong></article>
@@ -308,31 +315,102 @@
     groups.forEach(group => moveMarker(group));
   });
 
-  // Elliptical ribs follow a logarithmic spiral. The radius grows by phi every quarter turn.
-  function drawSpiral() {
+  // The outer rim follows a golden spiral. Reuse the rings as the shell grows.
+  // Logarithmic spacing keeps both F(3) and F(35) legible in the same frame.
+  function createShell(maxValue) {
     const svg = $('spiral');
-    const phi = (1 + Math.sqrt(5)) / 2;
-    const paths = [];
-    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
-    for (let i = 0; i <= 260; i++) {
-      const turn = i * .044;
-      const angle = -turn + .38;
-      const r = 320 * phi ** (-2 * turn / Math.PI);
-      const x = r * Math.cos(angle), y = r * Math.sin(angle);
-      const a = r * .56, b = r * .25;
-      const tilt = angle + .54;
-      const dx = Math.hypot(a * Math.cos(tilt), b * Math.sin(tilt));
-      const dy = Math.hypot(a * Math.sin(tilt), b * Math.cos(tilt));
-      left = Math.min(left, x - dx);
-      right = Math.max(right, x + dx);
-      top = Math.min(top, y - dy);
-      bottom = Math.max(bottom, y + dy);
-      paths.push(`<path pathLength="1" stroke="currentColor" stroke-width="${Math.min(1.25,r*.01)}"
-        transform="translate(${x} ${y}) rotate(${tilt * 180 / Math.PI})"
-        d="M${-a} 0a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0"/>`);
+    const group = $('ribs');
+    const step = .044;
+    const growth = 2 * Math.log((1 + Math.sqrt(5)) / 2) / Math.PI;
+    const rings = [];
+    const count = 306; // Additional rings at the largest supported value.
+    const tilt = .54;
+    const degrees = 180 / Math.PI;
+    let position = 0, frame = 0, visible = 0;
+    for (let i = 0; i <= count; i++) {
+      const angle = i * step;
+      const radius = Math.exp(growth * angle);
+      const ring = document.createElementNS(svg.namespaceURI, 'ellipse');
+      ring.setAttribute('rx', radius * .56);
+      ring.setAttribute('ry', radius * .25);
+      ring.setAttribute('transform', `rotate(${angle * degrees}) translate(${radius} 0) rotate(${tilt * degrees})`);
+      ring.style.strokeWidth = `min(${radius * .014}px, var(--weight))`;
+      rings.push(ring);
     }
-    svg.setAttribute('viewBox', [left - 8, top - 8, right - left + 16, bottom - top + 16].join(' '));
-    svg.innerHTML = paths.join('');
+
+    function paint(level) {
+      position = level;
+      const progress = Math.max(0, level - 1) / count;
+      const end = Math.max(0, level - 1) * step;
+      const facing = .38 + (progress - .84) * 5;
+      const amount = Math.ceil(level);
+      if (visible) rings[visible - 1].removeAttribute('opacity');
+      while (visible < amount) group.append(rings[visible++]);
+      while (visible > amount) rings[--visible].remove();
+      if (visible) rings[visible - 1].setAttribute('opacity', level - visible + 1);
+      $('origin').setAttribute('opacity', Math.max(0, 1 - level));
+      if (!visible) return;
+
+      // Bound the rotated ellipses explicitly, without forcing browser layout.
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      for (let i = 0; i <= Math.ceil(end / step); i++) {
+        const turn = Math.min(i * step, end);
+        const angle = facing - turn;
+        const r = Math.exp(-growth * turn);
+        const x = r * Math.cos(angle), y = r * Math.sin(angle);
+        const c = Math.cos(angle + tilt), s = Math.sin(angle + tilt);
+        const dx = r * Math.hypot(.56 * c, .25 * s);
+        const dy = r * Math.hypot(.56 * s, .25 * c);
+        left = Math.min(left, x - dx);
+        right = Math.max(right, x + dx);
+        top = Math.min(top, y - dy);
+        bottom = Math.max(bottom, y + dy);
+      }
+      const size = (.22 + .78 * progress ** .72) * Math.min(720 / (right - left), 620 / (bottom - top));
+      const scale = size / Math.exp(growth * end);
+      const cx = -(left + right) * size / 2, cy = -(top + bottom) * size / 2;
+      group.setAttribute('transform', `translate(${cx} ${cy}) scale(${scale}) rotate(${(facing - end) * degrees})`);
+      group.style.setProperty('--weight', (1.22 + 1.55 / (1 + progress * 16)) / scale + 'px');
+    }
+
+    // Retarget a single animation even while the slider emits continuous input.
+    let target, start, began, duration;
+    function animate(now) {
+      frame = 0;
+      const t = Math.max(0, (now - began) / duration);
+      if (t >= 1 || reducedMotion.matches || $('startHint').hidden || $('lab').hidden) return paint(target);
+      paint(start + (target - start) * (1 - (1 - t) ** 3));
+      frame = requestAnimationFrame(animate);
+    }
+
+    return value => {
+      target = value ? 1 + count * (Math.log(value) / Math.log(maxValue)) : 0;
+      start = position;
+      if (reducedMotion.matches || $('lab').hidden || start === target) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        return paint(target);
+      }
+      began = performance.now() - (frame ? 16 : 0);
+      duration = frame ? 180 : 220 + 530 * Math.sqrt(Math.abs(target - start) / count);
+      if (!frame) frame = requestAnimationFrame(animate);
+    };
+  }
+
+  let updateShell, sequence;
+  function preview(n) {
+    const valid = Number.isInteger(n) && n >= 0 && n <= max;
+    $('spiral').style.visibility = valid ? 'visible' : 'hidden';
+    if (!valid) {
+      $('equation').textContent = '';
+      $('addition').textContent = 'Masukkan bilangan bulat dari 0 hingga ' + max + '.';
+      return;
+    }
+    const value = results[n]?.value ?? sequence[n];
+    $('equation').textContent = 'F(' + n + ') = ' + format(value);
+    $('addition').textContent = n < 2 ? 'Nilai awal deret Fibonacci' :
+      'F(' + (n - 1) + ') + F(' + (n - 2) + ') = ' + format(sequence[n - 1]) + ' + ' + format(sequence[n - 2]);
+    updateShell(value);
   }
 
   // Keep the instrument at a fixed scale where the browser permits it.
@@ -431,13 +509,12 @@
   function clearResults(keys) {
     results = [];
     series = keys;
-    switchView(false);
+    switchView('spiral');
     $('lab').classList.toggle('single', series.length === 1);
     document.querySelectorAll('[data-series]').forEach(el => {
       el.hidden = !series.includes(el.dataset.series);
     });
-    $('report').hidden = true;
-    $('startHint').hidden = false;
+    $('reportTools').hidden = true;
     $('graph').textContent = $('rows').textContent = $('status').textContent = '';
     $('tip').hidden = true;
     $('export').disabled = $('tableBtn').disabled = true;
@@ -446,12 +523,12 @@
   function render(rows, keys) {
     results = rows;
     series = keys;
-    $('report').hidden = false;
+    $('reportTools').hidden = false;
     const last = results[results.length - 1];
     $('lab').removeAttribute('data-return');
     $('index').textContent = 'F(' + last.n + ')';
     $('value').textContent = format(last.value);
-    $('startHint').hidden = true;
+    if (!$('startHint').hidden && $('number').valueAsNumber === last.n) switchView('graph');
     moveMarker(viewSwitch);
     $('tableBtn').disabled = false;
     for (const key of series) $(key).textContent = briefTime(last[key]);
@@ -528,20 +605,24 @@
     };
   }
 
-  function switchView(table) {
-    if ($('plot').hidden === table) return;
+  function switchView(view) {
+    const spiral = view === 'spiral', table = view === 'table';
+    if ($(view + 'Btn').getAttribute('aria-pressed') === 'true') return;
     if (!table) {
       $('lab').style.removeProperty('--result-column');
       $('lab').style.removeProperty('--time-column');
     }
-    $('plot').hidden = table;
+    $('reportTitle').textContent = spiral ? 'Spiral Fibonacci' : 'Waktu eksekusi';
+    $('startHint').hidden = !spiral;
+    $('summary').hidden = spiral;
+    $('plot').hidden = view !== 'graph';
     $('resultsPager').hidden = !table;
     $('tableWrap').hidden = !table;
-    $('graphBtn').setAttribute('aria-pressed', !table);
-    $('tableBtn').setAttribute('aria-pressed', table);
-    moveMarker($('viewSwitch'), true);
-    if (!table) drawGraph();
-    reveal(table ? $('rows') : $('graph'), table ? 1 : -1);
+    for (const key of ['spiral', 'graph', 'table']) $(key + 'Btn').setAttribute('aria-pressed', key === view);
+    moveMarker(viewSwitch, true);
+    if (spiral) preview($('number').valueAsNumber);
+    if (view === 'graph') drawGraph();
+    reveal(spiral ? $('startHint') : table ? $('rows') : $('graph'), table ? 1 : -1);
   }
 
   function showSources(data, code, from, to) {
@@ -600,16 +681,19 @@
     if (updateNumber) $('number').value = n;
     if (Number.isInteger(n) && n >= 0 && n <= max) {
       $('range').value = n;
-      $('spiral').style.setProperty('--rotation', ((n - 30) * .38) + 'deg');
       $('range').style.setProperty('--progress', (100 * n / max) + '%');
     }
     $('minus').disabled = n <= 0;
     $('plus').disabled = n >= max;
     presets.forEach(btn => btn.setAttribute('aria-pressed', Number(btn.textContent) === n));
+    if (!$('startHint').hidden) preview(n);
+    else if (n !== results.length - 1) switchView('spiral');
     onSelection();
   }
 
-  function init(descriptions, prepare, selectionChanged) {
+  function init(descriptions, prepare, selectionChanged, reference) {
+    sequence = reference;
+    updateShell = createShell(sequence[max]);
     onSelection = selectionChanged;
     $('number').oninput = e => select(e.target.valueAsNumber, false);
     $('range').oninput = e => select(e.target.valueAsNumber);
@@ -619,9 +703,7 @@
     select(30);
     algorithms = descriptions;
     preparePage = prepare;
-    drawSpiral();
-    $('graphBtn').onclick = () => switchView(false);
-    $('tableBtn').onclick = () => switchView(true);
+    for (const key of ['spiral', 'graph', 'table']) $(key + 'Btn').onclick = () => switchView(key);
     new ResizeObserver(drawGraph).observe($('plot'));
     window.addEventListener('hashchange', navigate);
     navigate();

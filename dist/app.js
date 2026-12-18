@@ -6,6 +6,12 @@
   let results = [];
   let running = false;
 
+  // Reference values for the preview and correctness checks, outside the timed calls.
+  const sequence = [0, 1];
+  for (let n = 2; n <= Number($('range').max); n++) {
+    sequence.push(sequence[n - 1] + sequence[n - 2]);
+  }
+
   const core = window.FibonacciCore;
   const data = window.FibonacciData;
   const algorithms = {
@@ -70,7 +76,7 @@
       for (let n = 0; n <= limit; n++) {
         $('status').textContent = 'Mengukur n = ' + n + ' dari ' + limit + '…';
         await new Promise(resolve => setTimeout(resolve, 0));
-        const expected = n < 2 ? n : next[n - 1].value + next[n - 2].value;
+        const expected = sequence[n];
         const row = { n };
         for (const key of series) {
           const sample = measure(algorithms[key].fn, n, expected);
@@ -177,5 +183,5 @@
   ui.init(algorithms, page => {
     if (page === 'dataset') renderModel();
     if (page === 'lab' && results.length) $('lab').setAttribute('data-return', '');
-  }, describeSelection);
+  }, describeSelection, sequence);
 })();
