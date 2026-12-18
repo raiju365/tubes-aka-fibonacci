@@ -16,7 +16,7 @@ Proyek ini merupakan Tugas Besar Analisis Kompleksitas Algoritma. Seluruh perhit
 <a id="mulai"></a>
 ## 🚀 Mulai cepat
 
-1. [Unduh branch website](https://github.com/raiju365/tubes-aka-fibonacci/archive/refs/heads/website.zip) dan ekstrak arsipnya.
+1. [Unduh branch main](https://github.com/raiju365/tubes-aka-fibonacci/archive/refs/heads/main.zip) dan ekstrak arsipnya.
 2. Buka [dist/index.html](dist/index.html) dari folder hasil ekstraksi. Biarkan berkas lain di dalam folder yang sama.
 3. Pilih **Keduanya**, atur **n = 10**, lalu klik **Jalankan uji**. Hasilnya **F(10) = 55** dengan 11 baris pengukuran untuk n = 0 sampai 10.
 
@@ -26,7 +26,7 @@ Saat Laboratorium dibuka, panel hasil menampilkan spiral Fibonacci. Grafik, tabe
 <summary><strong>Menjalankan proyek melalui Git dan server lokal</strong></summary>
 
 ```sh
-git clone --branch website https://github.com/raiju365/tubes-aka-fibonacci.git
+git clone --branch main https://github.com/raiju365/tubes-aka-fibonacci.git
 cd tubes-aka-fibonacci
 python -m http.server 8000 --bind 127.0.0.1
 ```
@@ -127,4 +127,4 @@ node test-integration.js
 | **2** | Data BPS dan fungsi pemodelan | [dataset.csv](dataset.csv) · [data.js](dist/data.js) |
 | **3** | Antarmuka, integrasi, visualisasi, tes integrasi, dan dokumentasi | [index.html](dist/index.html) · [ui.js](dist/ui.js) · [style.css](dist/style.css) · [app.js](dist/app.js) · [test-integration.js](test-integration.js) · [README.md](README.md) |
 
-Berkas [benchmark_reference.py](benchmark_reference.py) untuk pengukuran pembanding Anggota 1 masih kosong. Pengukuran di website berjalan melalui JavaScript.
+Berkas [benchmark_reference.py](benchmark_reference.py) berisi benchmark Python pembanding Anggota 1. Jalankan `python benchmark_reference.py` secara terpisah. Pengukuran di website tetap berjalan melalui JavaScript.
