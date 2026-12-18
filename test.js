@@ -23,6 +23,8 @@ function runTests() {
   assert.equal(fibonacciIterative(78), 8944394323791464);
   assert.throws(() => fibonacciIterative(79), RangeError);
   assert.equal(MAX_SAFE_RECURSIVE_N, 35);
+  assert.equal(fibonacciIterative(35), 9227465);
+  assert.equal(fibonacciRecursive(35), 9227465);
   assert.throws(() => fibonacciRecursive(MAX_SAFE_RECURSIVE_N + 1), RangeError);
 
   for (const invalid of [-1, 1.5, NaN, Infinity, "5", null]) {
