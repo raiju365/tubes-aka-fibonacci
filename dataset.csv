@@ -1,197 +1,197 @@
-kode_wilayah,wilayah,jenis,tahun,penduduk_ribu,laju_pertumbuhan_persen,sumber
-3200000,Provinsi Jawa Barat,provinsi,2020,48274.2,1.11,Sensus Penduduk 2020
-3200000,Provinsi Jawa Barat,provinsi,2021,48782.4,1.41,Proyeksi Penduduk Interim SP2020 2021-2023
-3200000,Provinsi Jawa Barat,provinsi,2022,49406.0,1.33,Proyeksi Penduduk Interim SP2020 2021-2023
-3200000,Provinsi Jawa Barat,provinsi,2023,49927.4,1.18,Proyeksi Penduduk 2020-2035
-3200000,Provinsi Jawa Barat,provinsi,2024,50345.2,1.13,Proyeksi Penduduk 2020-2035
-3200000,Provinsi Jawa Barat,provinsi,2025,50759.0,1.06,Proyeksi Penduduk 2020-2035
-3200000,Provinsi Jawa Barat,provinsi,2026,51163.9,1.02,Proyeksi Penduduk 2020-2035
-3201000,Kabupaten Bogor,kabupaten,2020,5427.1,1.25,Sensus Penduduk 2020
-3201000,Kabupaten Bogor,kabupaten,2021,5489.5,1.54,Proyeksi Penduduk Interim SP2020 2021-2023
-3201000,Kabupaten Bogor,kabupaten,2022,5567.0,1.46,Proyeksi Penduduk Interim SP2020 2021-2023
-3201000,Kabupaten Bogor,kabupaten,2023,5627.0,1.32,Proyeksi Penduduk 2020-2035
-3201000,Kabupaten Bogor,kabupaten,2024,5682.3,1.23,Proyeksi Penduduk 2020-2035
-3201000,Kabupaten Bogor,kabupaten,2025,5721.6,1.12,Proyeksi Penduduk 2020-2035
-3201000,Kabupaten Bogor,kabupaten,2026,5760.9,1.04,Proyeksi Penduduk 2020-2035
-3202000,Kabupaten Sukabumi,kabupaten,2020,2725.5,1.48,Sensus Penduduk 2020
-3202000,Kabupaten Sukabumi,kabupaten,2021,2761.5,1.77,Proyeksi Penduduk Interim SP2020 2021-2023
-3202000,Kabupaten Sukabumi,kabupaten,2022,2807.0,1.69,Proyeksi Penduduk Interim SP2020 2021-2023
-3202000,Kabupaten Sukabumi,kabupaten,2023,2802.4,1.02,Proyeksi Penduduk 2020-2035
-3202000,Kabupaten Sukabumi,kabupaten,2024,2828.0,0.99,Proyeksi Penduduk 2020-2035
-3202000,Kabupaten Sukabumi,kabupaten,2025,2852.1,0.96,Proyeksi Penduduk 2020-2035
-3202000,Kabupaten Sukabumi,kabupaten,2026,2875.4,0.94,Proyeksi Penduduk 2020-2035
-3203000,Kabupaten Cianjur,kabupaten,2020,2477.6,1.29,Sensus Penduduk 2020
-3203000,Kabupaten Cianjur,kabupaten,2021,2506.7,1.57,Proyeksi Penduduk Interim SP2020 2021-2023
-3203000,Kabupaten Cianjur,kabupaten,2022,2543.0,1.50,Proyeksi Penduduk Interim SP2020 2021-2023
-3203000,Kabupaten Cianjur,kabupaten,2023,2558.1,1.17,Proyeksi Penduduk 2020-2035
-3203000,Kabupaten Cianjur,kabupaten,2024,2585.0,1.14,Proyeksi Penduduk 2020-2035
-3203000,Kabupaten Cianjur,kabupaten,2025,2610.3,1.10,Proyeksi Penduduk 2020-2035
-3203000,Kabupaten Cianjur,kabupaten,2026,2634.8,1.08,Proyeksi Penduduk 2020-2035
-3204000,Kabupaten Bandung,kabupaten,2020,3623.8,1.28,Sensus Penduduk 2020
-3204000,Kabupaten Bandung,kabupaten,2021,3666.2,1.56,Proyeksi Penduduk Interim SP2020 2021-2023
-3204000,Kabupaten Bandung,kabupaten,2022,3719.0,1.49,Proyeksi Penduduk Interim SP2020 2021-2023
-3204000,Kabupaten Bandung,kabupaten,2023,3721.1,0.97,Proyeksi Penduduk 2020-2035
-3204000,Kabupaten Bandung,kabupaten,2024,3753.1,0.94,Proyeksi Penduduk 2020-2035
-3204000,Kabupaten Bandung,kabupaten,2025,3783.2,0.91,Proyeksi Penduduk 2020-2035
-3204000,Kabupaten Bandung,kabupaten,2026,3812.4,0.89,Proyeksi Penduduk 2020-2035
-3205000,Kabupaten Garut,kabupaten,2020,2585.6,0.71,Sensus Penduduk 2020
-3205000,Kabupaten Garut,kabupaten,2021,2604.8,0.99,Proyeksi Penduduk Interim SP2020 2021-2023
-3205000,Kabupaten Garut,kabupaten,2022,2627.0,0.92,Proyeksi Penduduk Interim SP2020 2021-2023
-3205000,Kabupaten Garut,kabupaten,2023,2683.7,1.36,Proyeksi Penduduk 2020-2035
-3205000,Kabupaten Garut,kabupaten,2024,2717.0,1.33,Proyeksi Penduduk 2020-2035
-3205000,Kabupaten Garut,kabupaten,2025,2748.7,1.30,Proyeksi Penduduk 2020-2035
-3205000,Kabupaten Garut,kabupaten,2026,2779.7,1.27,Proyeksi Penduduk 2020-2035
-3206000,Kabupaten Tasikmalaya,kabupaten,2020,1865.2,1.04,Sensus Penduduk 2020
-3206000,Kabupaten Tasikmalaya,kabupaten,2021,1883.7,1.33,Proyeksi Penduduk Interim SP2020 2021-2023
-3206000,Kabupaten Tasikmalaya,kabupaten,2022,1906.0,1.25,Proyeksi Penduduk Interim SP2020 2021-2023
-3206000,Kabupaten Tasikmalaya,kabupaten,2023,1907.1,0.81,Proyeksi Penduduk 2020-2035
-3206000,Kabupaten Tasikmalaya,kabupaten,2024,1920.9,0.79,Proyeksi Penduduk 2020-2035
-3206000,Kabupaten Tasikmalaya,kabupaten,2025,1933.8,0.76,Proyeksi Penduduk 2020-2035
-3206000,Kabupaten Tasikmalaya,kabupaten,2026,1946.2,0.74,Proyeksi Penduduk 2020-2035
-3207000,Kabupaten Ciamis,kabupaten,2020,1229.1,0.66,Sensus Penduduk 2020
-3207000,Kabupaten Ciamis,kabupaten,2021,1237.7,0.94,Proyeksi Penduduk Interim SP2020 2021-2023
-3207000,Kabupaten Ciamis,kabupaten,2022,1248.0,0.87,Proyeksi Penduduk Interim SP2020 2021-2023
-3207000,Kabupaten Ciamis,kabupaten,2023,1251.5,0.66,Proyeksi Penduduk 2020-2035
-3207000,Kabupaten Ciamis,kabupaten,2024,1259.2,0.65,Proyeksi Penduduk 2020-2035
-3207000,Kabupaten Ciamis,kabupaten,2025,1266.3,0.63,Proyeksi Penduduk 2020-2035
-3207000,Kabupaten Ciamis,kabupaten,2026,1273.2,0.61,Proyeksi Penduduk 2020-2035
-3208000,Kabupaten Kuningan,kabupaten,2020,1167.7,1.17,Sensus Penduduk 2020
-3208000,Kabupaten Kuningan,kabupaten,2021,1180.4,1.45,Proyeksi Penduduk Interim SP2020 2021-2023
-3208000,Kabupaten Kuningan,kabupaten,2022,1196.0,1.38,Proyeksi Penduduk Interim SP2020 2021-2023
-3208000,Kabupaten Kuningan,kabupaten,2023,1201.8,1.05,Proyeksi Penduduk 2020-2035
-3208000,Kabupaten Kuningan,kabupaten,2024,1213.9,1.04,Proyeksi Penduduk 2020-2035
-3208000,Kabupaten Kuningan,kabupaten,2025,1225.5,1.02,Proyeksi Penduduk 2020-2035
-3208000,Kabupaten Kuningan,kabupaten,2026,1236.8,1.00,Proyeksi Penduduk 2020-2035
-3209000,Kabupaten Cirebon,kabupaten,2020,2270.6,0.91,Sensus Penduduk 2020
-3209000,Kabupaten Cirebon,kabupaten,2021,2291.0,1.20,Proyeksi Penduduk Interim SP2020 2021-2023
-3209000,Kabupaten Cirebon,kabupaten,2022,2315.0,1.12,Proyeksi Penduduk Interim SP2020 2021-2023
-3209000,Kabupaten Cirebon,kabupaten,2023,2360.4,1.42,Proyeksi Penduduk 2020-2035
-3209000,Kabupaten Cirebon,kabupaten,2024,2388.0,1.35,Proyeksi Penduduk 2020-2035
-3209000,Kabupaten Cirebon,kabupaten,2025,2413.8,1.30,Proyeksi Penduduk 2020-2035
-3209000,Kabupaten Cirebon,kabupaten,2026,2438.7,1.25,Proyeksi Penduduk 2020-2035
-3210000,Kabupaten Majalengka,kabupaten,2020,1305.5,1.10,Sensus Penduduk 2020
-3210000,Kabupaten Majalengka,kabupaten,2021,1319.0,1.38,Proyeksi Penduduk Interim SP2020 2021-2023
-3210000,Kabupaten Majalengka,kabupaten,2022,1335.0,1.31,Proyeksi Penduduk Interim SP2020 2021-2023
-3210000,Kabupaten Majalengka,kabupaten,2023,1340.6,0.97,Proyeksi Penduduk 2020-2035
-3210000,Kabupaten Majalengka,kabupaten,2024,1352.5,0.95,Proyeksi Penduduk 2020-2035
-3210000,Kabupaten Majalengka,kabupaten,2025,1363.8,0.92,Proyeksi Penduduk 2020-2035
-3210000,Kabupaten Majalengka,kabupaten,2026,1374.6,0.90,Proyeksi Penduduk 2020-2035
-3211000,Kabupaten Sumedang,kabupaten,2020,1152.5,0.51,Sensus Penduduk 2020
-3211000,Kabupaten Sumedang,kabupaten,2021,1159.4,0.79,Proyeksi Penduduk Interim SP2020 2021-2023
-3211000,Kabupaten Sumedang,kabupaten,2022,1167.0,0.72,Proyeksi Penduduk Interim SP2020 2021-2023
-3211000,Kabupaten Sumedang,kabupaten,2023,1178.2,0.81,Proyeksi Penduduk 2020-2035
-3211000,Kabupaten Sumedang,kabupaten,2024,1187.1,0.79,Proyeksi Penduduk 2020-2035
-3211000,Kabupaten Sumedang,kabupaten,2025,1195.5,0.77,Proyeksi Penduduk 2020-2035
-3211000,Kabupaten Sumedang,kabupaten,2026,1203.7,0.76,Proyeksi Penduduk 2020-2035
-3212000,Kabupaten Indramayu,kabupaten,2020,1834.4,0.95,Sensus Penduduk 2020
-3212000,Kabupaten Indramayu,kabupaten,2021,1851.4,1.23,Proyeksi Penduduk Interim SP2020 2021-2023
-3212000,Kabupaten Indramayu,kabupaten,2022,1872.0,1.16,Proyeksi Penduduk Interim SP2020 2021-2023
-3212000,Kabupaten Indramayu,kabupaten,2023,1894.3,1.18,Proyeksi Penduduk 2020-2035
-3212000,Kabupaten Indramayu,kabupaten,2024,1914.0,1.14,Proyeksi Penduduk 2020-2035
-3212000,Kabupaten Indramayu,kabupaten,2025,1932.5,1.10,Proyeksi Penduduk 2020-2035
-3212000,Kabupaten Indramayu,kabupaten,2026,1950.3,1.07,Proyeksi Penduduk 2020-2035
-3213000,Kabupaten Subang,kabupaten,2020,1595.3,0.83,Sensus Penduduk 2020
-3213000,Kabupaten Subang,kabupaten,2021,1608.6,1.11,Proyeksi Penduduk Interim SP2020 2021-2023
-3213000,Kabupaten Subang,kabupaten,2022,1624.0,1.04,Proyeksi Penduduk Interim SP2020 2021-2023
-3213000,Kabupaten Subang,kabupaten,2023,1649.8,1.23,Proyeksi Penduduk 2020-2035
-3213000,Kabupaten Subang,kabupaten,2024,1663.2,1.12,Proyeksi Penduduk 2020-2035
-3213000,Kabupaten Subang,kabupaten,2025,1675.5,1.04,Proyeksi Penduduk 2020-2035
-3213000,Kabupaten Subang,kabupaten,2026,1687.3,0.98,Proyeksi Penduduk 2020-2035
-3214000,Kabupaten Purwakarta,kabupaten,2020,997.9,1.54,Sensus Penduduk 2020
-3214000,Kabupaten Purwakarta,kabupaten,2021,1011.5,1.82,Proyeksi Penduduk Interim SP2020 2021-2023
-3214000,Kabupaten Purwakarta,kabupaten,2022,1029.0,1.75,Proyeksi Penduduk Interim SP2020 2021-2023
-3214000,Kabupaten Purwakarta,kabupaten,2023,1037.1,1.41,Proyeksi Penduduk 2020-2035
-3214000,Kabupaten Purwakarta,kabupaten,2024,1050.3,1.38,Proyeksi Penduduk 2020-2035
-3214000,Kabupaten Purwakarta,kabupaten,2025,1063.0,1.34,Proyeksi Penduduk 2020-2035
-3214000,Kabupaten Purwakarta,kabupaten,2026,1075.2,1.31,Proyeksi Penduduk 2020-2035
-3215000,Kabupaten Karawang,kabupaten,2020,2439.1,1.33,Sensus Penduduk 2020
-3215000,Kabupaten Karawang,kabupaten,2021,2468.6,1.62,Proyeksi Penduduk Interim SP2020 2021-2023
-3215000,Kabupaten Karawang,kabupaten,2022,2505.0,1.54,Proyeksi Penduduk Interim SP2020 2021-2023
-3215000,Kabupaten Karawang,kabupaten,2023,2526.0,1.28,Proyeksi Penduduk 2020-2035
-3215000,Kabupaten Karawang,kabupaten,2024,2554.4,1.24,Proyeksi Penduduk 2020-2035
-3215000,Kabupaten Karawang,kabupaten,2025,2581.3,1.20,Proyeksi Penduduk 2020-2035
-3215000,Kabupaten Karawang,kabupaten,2026,2607.3,1.17,Proyeksi Penduduk 2020-2035
-3216000,Kabupaten Bekasi,kabupaten,2020,3113.0,1.64,Sensus Penduduk 2020
-3216000,Kabupaten Bekasi,kabupaten,2021,3158.0,1.93,Proyeksi Penduduk Interim SP2020 2021-2023
-3216000,Kabupaten Bekasi,kabupaten,2022,3215.0,1.86,Proyeksi Penduduk Interim SP2020 2021-2023
-3216000,Kabupaten Bekasi,kabupaten,2023,3237.4,1.44,Proyeksi Penduduk 2020-2035
-3216000,Kabupaten Bekasi,kabupaten,2024,3273.9,1.35,Proyeksi Penduduk 2020-2035
-3216000,Kabupaten Bekasi,kabupaten,2025,3303.0,1.26,Proyeksi Penduduk 2020-2035
-3216000,Kabupaten Bekasi,kabupaten,2026,3331.4,1.19,Proyeksi Penduduk 2020-2035
-3217000,Kabupaten Bandung Barat,kabupaten,2020,1788.3,1.65,Sensus Penduduk 2020
-3217000,Kabupaten Bandung Barat,kabupaten,2021,1814.2,1.93,Proyeksi Penduduk Interim SP2020 2021-2023
-3217000,Kabupaten Bandung Barat,kabupaten,2022,1847.0,1.86,Proyeksi Penduduk Interim SP2020 2021-2023
-3217000,Kabupaten Bandung Barat,kabupaten,2023,1859.6,1.43,Proyeksi Penduduk 2020-2035
-3217000,Kabupaten Bandung Barat,kabupaten,2024,1884.2,1.40,Proyeksi Penduduk 2020-2035
-3217000,Kabupaten Bandung Barat,kabupaten,2025,1907.8,1.37,Proyeksi Penduduk 2020-2035
-3217000,Kabupaten Bandung Barat,kabupaten,2026,1931.1,1.34,Proyeksi Penduduk 2020-2035
-3218000,Kabupaten Pangandaran,kabupaten,2020,423.7,0.96,Sensus Penduduk 2020
-3218000,Kabupaten Pangandaran,kabupaten,2021,427.6,1.24,Proyeksi Penduduk Interim SP2020 2021-2023
-3218000,Kabupaten Pangandaran,kabupaten,2022,432.0,1.17,Proyeksi Penduduk Interim SP2020 2021-2023
-3218000,Kabupaten Pangandaran,kabupaten,2023,431.5,0.67,Proyeksi Penduduk 2020-2035
-3218000,Kabupaten Pangandaran,kabupaten,2024,434.1,0.65,Proyeksi Penduduk 2020-2035
-3218000,Kabupaten Pangandaran,kabupaten,2025,436.5,0.63,Proyeksi Penduduk 2020-2035
-3218000,Kabupaten Pangandaran,kabupaten,2026,438.7,0.61,Proyeksi Penduduk 2020-2035
-3271000,Kota Bogor,kota,2020,1043.1,0.91,Sensus Penduduk 2020
-3271000,Kota Bogor,kota,2021,1052.4,1.19,Proyeksi Penduduk Interim SP2020 2021-2023
-3271000,Kota Bogor,kota,2022,1064.0,1.12,Proyeksi Penduduk Interim SP2020 2021-2023
-3271000,Kota Bogor,kota,2023,1070.7,0.96,Proyeksi Penduduk 2020-2035
-3271000,Kota Bogor,kota,2024,1078.4,0.89,Proyeksi Penduduk 2020-2035
-3271000,Kota Bogor,kota,2025,1083.8,0.81,Proyeksi Penduduk 2020-2035
-3271000,Kota Bogor,kota,2026,1089.2,0.76,Proyeksi Penduduk 2020-2035
-3272000,Kota Sukabumi,kota,2020,346.3,1.44,Sensus Penduduk 2020
-3272000,Kota Sukabumi,kota,2021,350.8,1.73,Proyeksi Penduduk Interim SP2020 2021-2023
-3272000,Kota Sukabumi,kota,2022,356.0,1.65,Proyeksi Penduduk Interim SP2020 2021-2023
-3272000,Kota Sukabumi,kota,2023,360.6,1.48,Proyeksi Penduduk 2020-2035
-3272000,Kota Sukabumi,kota,2024,365.7,1.46,Proyeksi Penduduk 2020-2035
-3272000,Kota Sukabumi,kota,2025,370.7,1.44,Proyeksi Penduduk 2020-2035
-3272000,Kota Sukabumi,kota,2026,375.6,1.42,Proyeksi Penduduk 2020-2035
-3273000,Kota Bandung,kota,2020,2444.2,0.20,Sensus Penduduk 2020
-3273000,Kota Bandung,kota,2021,2452.9,0.48,Proyeksi Penduduk Interim SP2020 2021-2023
-3273000,Kota Bandung,kota,2022,2462.0,0.41,Proyeksi Penduduk Interim SP2020 2021-2023
-3273000,Kota Bandung,kota,2023,2506.6,0.92,Proyeksi Penduduk 2020-2035
-3273000,Kota Bandung,kota,2024,2528.2,0.91,Proyeksi Penduduk 2020-2035
-3273000,Kota Bandung,kota,2025,2548.8,0.89,Proyeksi Penduduk 2020-2035
-3273000,Kota Bandung,kota,2026,2569.1,0.87,Proyeksi Penduduk 2020-2035
-3274000,Kota Cirebon,kota,2020,333.3,1.14,Sensus Penduduk 2020
-3274000,Kota Cirebon,kota,2021,336.9,1.43,Proyeksi Penduduk Interim SP2020 2021-2023
-3274000,Kota Cirebon,kota,2022,341.0,1.35,Proyeksi Penduduk Interim SP2020 2021-2023
-3274000,Kota Cirebon,kota,2023,342.0,0.94,Proyeksi Penduduk 2020-2035
-3274000,Kota Cirebon,kota,2024,344.9,0.91,Proyeksi Penduduk 2020-2035
-3274000,Kota Cirebon,kota,2025,347.5,0.88,Proyeksi Penduduk 2020-2035
-3274000,Kota Cirebon,kota,2026,350.1,0.86,Proyeksi Penduduk 2020-2035
-3275000,Kota Bekasi,kota,2020,2543.7,0.83,Sensus Penduduk 2020
-3275000,Kota Bekasi,kota,2021,2564.9,1.12,Proyeksi Penduduk Interim SP2020 2021-2023
-3275000,Kota Bekasi,kota,2022,2590.0,1.04,Proyeksi Penduduk Interim SP2020 2021-2023
-3275000,Kota Bekasi,kota,2023,2627.2,1.18,Proyeksi Penduduk 2020-2035
-3275000,Kota Bekasi,kota,2024,2644.1,1.04,Proyeksi Penduduk 2020-2035
-3275000,Kota Bekasi,kota,2025,2648.3,0.85,Proyeksi Penduduk 2020-2035
-3275000,Kota Bekasi,kota,2026,2653.0,0.73,Proyeksi Penduduk 2020-2035
-3276000,Kota Depok,kota,2020,2056.3,1.64,Sensus Penduduk 2020
-3276000,Kota Depok,kota,2021,2085.9,1.92,Proyeksi Penduduk Interim SP2020 2021-2023
-3276000,Kota Depok,kota,2022,2123.0,1.85,Proyeksi Penduduk Interim SP2020 2021-2023
-3276000,Kota Depok,kota,2023,2145.4,1.55,Proyeksi Penduduk 2020-2035
-3276000,Kota Depok,kota,2024,2163.6,1.37,Proyeksi Penduduk 2020-2035
-3276000,Kota Depok,kota,2025,2168.0,1.12,Proyeksi Penduduk 2020-2035
-3276000,Kota Depok,kota,2026,2173.3,0.97,Proyeksi Penduduk 2020-2035
-3277000,Kota Cimahi,kota,2020,568.4,0.48,Sensus Penduduk 2020
-3277000,Kota Cimahi,kota,2021,571.6,0.76,Proyeksi Penduduk Interim SP2020 2021-2023
-3277000,Kota Cimahi,kota,2022,575.0,0.69,Proyeksi Penduduk Interim SP2020 2021-2023
-3277000,Kota Cimahi,kota,2023,590.8,1.41,Proyeksi Penduduk 2020-2035
-3277000,Kota Cimahi,kota,2024,598.7,1.39,Proyeksi Penduduk 2020-2035
-3277000,Kota Cimahi,kota,2025,606.4,1.37,Proyeksi Penduduk 2020-2035
-3277000,Kota Cimahi,kota,2026,614.0,1.35,Proyeksi Penduduk 2020-2035
-3278000,Kota Tasikmalaya,kota,2020,716.2,1.16,Sensus Penduduk 2020
-3278000,Kota Tasikmalaya,kota,2021,723.9,1.45,Proyeksi Penduduk Interim SP2020 2021-2023
-3278000,Kota Tasikmalaya,kota,2022,733.0,1.37,Proyeksi Penduduk Interim SP2020 2021-2023
-3278000,Kota Tasikmalaya,kota,2023,741.8,1.29,Proyeksi Penduduk 2020-2035
-3278000,Kota Tasikmalaya,kota,2024,750.7,1.27,Proyeksi Penduduk 2020-2035
-3278000,Kota Tasikmalaya,kota,2025,759.4,1.24,Proyeksi Penduduk 2020-2035
-3278000,Kota Tasikmalaya,kota,2026,767.9,1.22,Proyeksi Penduduk 2020-2035
-3279000,Kota Banjar,kota,2020,201.0,1.34,Sensus Penduduk 2020
-3279000,Kota Banjar,kota,2021,203.4,1.62,Proyeksi Penduduk Interim SP2020 2021-2023
-3279000,Kota Banjar,kota,2022,206.0,1.55,Proyeksi Penduduk Interim SP2020 2021-2023
-3279000,Kota Banjar,kota,2023,207.5,1.17,Proyeksi Penduduk 2020-2035
-3279000,Kota Banjar,kota,2024,209.8,1.15,Proyeksi Penduduk 2020-2035
-3279000,Kota Banjar,kota,2025,212.0,1.13,Proyeksi Penduduk 2020-2035
-3279000,Kota Banjar,kota,2026,214.1,1.11,Proyeksi Penduduk 2020-2035
+kode_wilayah,wilayah,jenis,tahun,penduduk_ribu,laju_pertumbuhan_persen,jenis_data,waktu_acuan,sumber,tautan_sumber
+3200000,Provinsi Jawa Barat,provinsi,2020,48274.2,1.11,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3200000,Provinsi Jawa Barat,provinsi,2021,48782.4,1.41,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3200000,Provinsi Jawa Barat,provinsi,2022,49405.8,1.33,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3200000,Provinsi Jawa Barat,provinsi,2023,49860.3,1.18,proyeksi,Juni 2023,Proyeksi Penduduk Indonesia 2020-2050,https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3200000,Provinsi Jawa Barat,provinsi,2024,50345.2,1.13,proyeksi,Juni 2024,Proyeksi Penduduk Indonesia 2020-2050,https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3200000,Provinsi Jawa Barat,provinsi,2025,50759.0,1.06,proyeksi,Juni 2025,Proyeksi Penduduk Indonesia 2020-2050,https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3200000,Provinsi Jawa Barat,provinsi,2026,51163.9,1.02,proyeksi,Juni 2026,Proyeksi Penduduk Indonesia 2020-2050,https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3201000,Kabupaten Bogor,kabupaten,2020,5427.1,1.25,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3201000,Kabupaten Bogor,kabupaten,2021,5489.5,1.54,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3201000,Kabupaten Bogor,kabupaten,2022,5566.8,1.46,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3201000,Kabupaten Bogor,kabupaten,2023,5627.0,1.32,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3201000,Kabupaten Bogor,kabupaten,2024,5682.3,1.23,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3201000,Kabupaten Bogor,kabupaten,2025,5721.6,1.12,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3201000,Kabupaten Bogor,kabupaten,2026,5760.9,1.04,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3202000,Kabupaten Sukabumi,kabupaten,2020,2725.5,1.48,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3202000,Kabupaten Sukabumi,kabupaten,2021,2761.5,1.77,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3202000,Kabupaten Sukabumi,kabupaten,2022,2806.7,1.69,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3202000,Kabupaten Sukabumi,kabupaten,2023,2802.4,1.02,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3202000,Kabupaten Sukabumi,kabupaten,2024,2828.0,0.99,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3202000,Kabupaten Sukabumi,kabupaten,2025,2852.1,0.96,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3202000,Kabupaten Sukabumi,kabupaten,2026,2875.4,0.94,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3203000,Kabupaten Cianjur,kabupaten,2020,2477.6,1.29,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3203000,Kabupaten Cianjur,kabupaten,2021,2506.7,1.57,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3203000,Kabupaten Cianjur,kabupaten,2022,2542.8,1.50,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3203000,Kabupaten Cianjur,kabupaten,2023,2558.1,1.17,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3203000,Kabupaten Cianjur,kabupaten,2024,2585.0,1.14,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3203000,Kabupaten Cianjur,kabupaten,2025,2610.3,1.10,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3203000,Kabupaten Cianjur,kabupaten,2026,2634.8,1.08,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3204000,Kabupaten Bandung,kabupaten,2020,3623.8,1.28,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3204000,Kabupaten Bandung,kabupaten,2021,3666.2,1.56,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3204000,Kabupaten Bandung,kabupaten,2022,3718.7,1.49,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3204000,Kabupaten Bandung,kabupaten,2023,3721.1,0.97,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3204000,Kabupaten Bandung,kabupaten,2024,3753.1,0.94,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3204000,Kabupaten Bandung,kabupaten,2025,3783.2,0.91,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3204000,Kabupaten Bandung,kabupaten,2026,3812.4,0.89,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3205000,Kabupaten Garut,kabupaten,2020,2585.6,0.71,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3205000,Kabupaten Garut,kabupaten,2021,2604.8,0.99,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3205000,Kabupaten Garut,kabupaten,2022,2627.2,0.92,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3205000,Kabupaten Garut,kabupaten,2023,2683.7,1.36,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3205000,Kabupaten Garut,kabupaten,2024,2717.0,1.33,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3205000,Kabupaten Garut,kabupaten,2025,2748.7,1.30,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3205000,Kabupaten Garut,kabupaten,2026,2779.7,1.27,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3206000,Kabupaten Tasikmalaya,kabupaten,2020,1865.2,1.04,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3206000,Kabupaten Tasikmalaya,kabupaten,2021,1883.7,1.33,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3206000,Kabupaten Tasikmalaya,kabupaten,2022,1906.3,1.25,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3206000,Kabupaten Tasikmalaya,kabupaten,2023,1907.1,0.81,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3206000,Kabupaten Tasikmalaya,kabupaten,2024,1920.9,0.79,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3206000,Kabupaten Tasikmalaya,kabupaten,2025,1933.8,0.76,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3206000,Kabupaten Tasikmalaya,kabupaten,2026,1946.2,0.74,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3207000,Kabupaten Ciamis,kabupaten,2020,1229.1,0.66,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3207000,Kabupaten Ciamis,kabupaten,2021,1237.7,0.94,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3207000,Kabupaten Ciamis,kabupaten,2022,1247.8,0.87,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3207000,Kabupaten Ciamis,kabupaten,2023,1251.5,0.66,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3207000,Kabupaten Ciamis,kabupaten,2024,1259.2,0.65,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3207000,Kabupaten Ciamis,kabupaten,2025,1266.3,0.63,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3207000,Kabupaten Ciamis,kabupaten,2026,1273.2,0.61,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3208000,Kabupaten Kuningan,kabupaten,2020,1167.7,1.17,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3208000,Kabupaten Kuningan,kabupaten,2021,1180.4,1.45,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3208000,Kabupaten Kuningan,kabupaten,2022,1196.0,1.38,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3208000,Kabupaten Kuningan,kabupaten,2023,1201.8,1.05,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3208000,Kabupaten Kuningan,kabupaten,2024,1213.9,1.04,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3208000,Kabupaten Kuningan,kabupaten,2025,1225.5,1.02,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3208000,Kabupaten Kuningan,kabupaten,2026,1236.8,1.00,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3209000,Kabupaten Cirebon,kabupaten,2020,2270.6,0.91,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3209000,Kabupaten Cirebon,kabupaten,2021,2291.0,1.20,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3209000,Kabupaten Cirebon,kabupaten,2022,2315.4,1.12,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3209000,Kabupaten Cirebon,kabupaten,2023,2360.4,1.42,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3209000,Kabupaten Cirebon,kabupaten,2024,2388.0,1.35,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3209000,Kabupaten Cirebon,kabupaten,2025,2413.8,1.30,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3209000,Kabupaten Cirebon,kabupaten,2026,2438.7,1.25,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3210000,Kabupaten Majalengka,kabupaten,2020,1305.5,1.10,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3210000,Kabupaten Majalengka,kabupaten,2021,1319.0,1.38,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3210000,Kabupaten Majalengka,kabupaten,2022,1335.5,1.31,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3210000,Kabupaten Majalengka,kabupaten,2023,1340.6,0.97,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3210000,Kabupaten Majalengka,kabupaten,2024,1352.5,0.95,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3210000,Kabupaten Majalengka,kabupaten,2025,1363.8,0.92,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3210000,Kabupaten Majalengka,kabupaten,2026,1374.6,0.90,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3211000,Kabupaten Sumedang,kabupaten,2020,1152.5,0.51,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3211000,Kabupaten Sumedang,kabupaten,2021,1159.3,0.79,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3211000,Kabupaten Sumedang,kabupaten,2022,1167.0,0.72,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3211000,Kabupaten Sumedang,kabupaten,2023,1178.2,0.81,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3211000,Kabupaten Sumedang,kabupaten,2024,1187.1,0.79,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3211000,Kabupaten Sumedang,kabupaten,2025,1195.5,0.77,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3211000,Kabupaten Sumedang,kabupaten,2026,1203.7,0.76,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3212000,Kabupaten Indramayu,kabupaten,2020,1834.4,0.95,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3212000,Kabupaten Indramayu,kabupaten,2021,1851.4,1.23,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3212000,Kabupaten Indramayu,kabupaten,2022,1871.8,1.16,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3212000,Kabupaten Indramayu,kabupaten,2023,1894.3,1.18,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3212000,Kabupaten Indramayu,kabupaten,2024,1914.0,1.14,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3212000,Kabupaten Indramayu,kabupaten,2025,1932.5,1.10,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3212000,Kabupaten Indramayu,kabupaten,2026,1950.3,1.07,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3213000,Kabupaten Subang,kabupaten,2020,1595.3,0.83,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3213000,Kabupaten Subang,kabupaten,2021,1608.6,1.11,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3213000,Kabupaten Subang,kabupaten,2022,1624.4,1.04,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3213000,Kabupaten Subang,kabupaten,2023,1649.8,1.23,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3213000,Kabupaten Subang,kabupaten,2024,1663.2,1.12,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3213000,Kabupaten Subang,kabupaten,2025,1675.5,1.04,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3213000,Kabupaten Subang,kabupaten,2026,1687.3,0.98,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3214000,Kabupaten Purwakarta,kabupaten,2020,997.9,1.54,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3214000,Kabupaten Purwakarta,kabupaten,2021,1011.5,1.82,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3214000,Kabupaten Purwakarta,kabupaten,2022,1028.6,1.75,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3214000,Kabupaten Purwakarta,kabupaten,2023,1037.1,1.41,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3214000,Kabupaten Purwakarta,kabupaten,2024,1050.3,1.38,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3214000,Kabupaten Purwakarta,kabupaten,2025,1063.0,1.34,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3214000,Kabupaten Purwakarta,kabupaten,2026,1075.2,1.31,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3215000,Kabupaten Karawang,kabupaten,2020,2439.1,1.33,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3215000,Kabupaten Karawang,kabupaten,2021,2468.6,1.62,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3215000,Kabupaten Karawang,kabupaten,2022,2505.2,1.54,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3215000,Kabupaten Karawang,kabupaten,2023,2526.0,1.28,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3215000,Kabupaten Karawang,kabupaten,2024,2554.4,1.24,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3215000,Kabupaten Karawang,kabupaten,2025,2581.3,1.20,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3215000,Kabupaten Karawang,kabupaten,2026,2607.3,1.17,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3216000,Kabupaten Bekasi,kabupaten,2020,3113.0,1.64,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3216000,Kabupaten Bekasi,kabupaten,2021,3158.0,1.93,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3216000,Kabupaten Bekasi,kabupaten,2022,3214.8,1.86,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3216000,Kabupaten Bekasi,kabupaten,2023,3237.4,1.44,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3216000,Kabupaten Bekasi,kabupaten,2024,3273.9,1.35,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3216000,Kabupaten Bekasi,kabupaten,2025,3303.0,1.26,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3216000,Kabupaten Bekasi,kabupaten,2026,3331.4,1.19,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3217000,Kabupaten Bandung Barat,kabupaten,2020,1788.3,1.65,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3217000,Kabupaten Bandung Barat,kabupaten,2021,1814.2,1.93,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3217000,Kabupaten Bandung Barat,kabupaten,2022,1847.0,1.86,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3217000,Kabupaten Bandung Barat,kabupaten,2023,1859.6,1.43,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3217000,Kabupaten Bandung Barat,kabupaten,2024,1884.2,1.40,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3217000,Kabupaten Bandung Barat,kabupaten,2025,1907.8,1.37,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3217000,Kabupaten Bandung Barat,kabupaten,2026,1931.1,1.34,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3218000,Kabupaten Pangandaran,kabupaten,2020,423.7,0.96,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3218000,Kabupaten Pangandaran,kabupaten,2021,427.6,1.24,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3218000,Kabupaten Pangandaran,kabupaten,2022,432.4,1.17,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3218000,Kabupaten Pangandaran,kabupaten,2023,431.5,0.67,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3218000,Kabupaten Pangandaran,kabupaten,2024,434.1,0.65,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3218000,Kabupaten Pangandaran,kabupaten,2025,436.5,0.63,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3218000,Kabupaten Pangandaran,kabupaten,2026,438.7,0.61,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3271000,Kota Bogor,kota,2020,1043.1,0.91,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3271000,Kota Bogor,kota,2021,1052.4,1.19,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3271000,Kota Bogor,kota,2022,1063.5,1.12,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3271000,Kota Bogor,kota,2023,1070.7,0.96,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3271000,Kota Bogor,kota,2024,1078.4,0.89,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3271000,Kota Bogor,kota,2025,1083.8,0.81,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3271000,Kota Bogor,kota,2026,1089.2,0.76,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3272000,Kota Sukabumi,kota,2020,346.3,1.44,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3272000,Kota Sukabumi,kota,2021,350.8,1.73,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3272000,Kota Sukabumi,kota,2022,356.4,1.65,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3272000,Kota Sukabumi,kota,2023,360.6,1.48,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3272000,Kota Sukabumi,kota,2024,365.7,1.46,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3272000,Kota Sukabumi,kota,2025,370.7,1.44,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3272000,Kota Sukabumi,kota,2026,375.6,1.42,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3273000,Kota Bandung,kota,2020,2444.2,0.20,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3273000,Kota Bandung,kota,2021,2452.9,0.48,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3273000,Kota Bandung,kota,2022,2461.6,0.41,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3273000,Kota Bandung,kota,2023,2506.6,0.92,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3273000,Kota Bandung,kota,2024,2528.2,0.91,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3273000,Kota Bandung,kota,2025,2548.8,0.89,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3273000,Kota Bandung,kota,2026,2569.1,0.87,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3274000,Kota Cirebon,kota,2020,333.3,1.14,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3274000,Kota Cirebon,kota,2021,336.9,1.43,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3274000,Kota Cirebon,kota,2022,341.2,1.35,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3274000,Kota Cirebon,kota,2023,342.0,0.94,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3274000,Kota Cirebon,kota,2024,344.9,0.91,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3274000,Kota Cirebon,kota,2025,347.5,0.88,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3274000,Kota Cirebon,kota,2026,350.1,0.86,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3275000,Kota Bekasi,kota,2020,2543.7,0.83,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3275000,Kota Bekasi,kota,2021,2564.9,1.12,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3275000,Kota Bekasi,kota,2022,2590.3,1.04,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3275000,Kota Bekasi,kota,2023,2627.2,1.18,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3275000,Kota Bekasi,kota,2024,2644.1,1.04,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3275000,Kota Bekasi,kota,2025,2648.3,0.85,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3275000,Kota Bekasi,kota,2026,2653.0,0.73,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3276000,Kota Depok,kota,2020,2056.3,1.64,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3276000,Kota Depok,kota,2021,2085.9,1.92,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3276000,Kota Depok,kota,2022,2123.3,1.85,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3276000,Kota Depok,kota,2023,2145.4,1.55,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3276000,Kota Depok,kota,2024,2163.6,1.37,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3276000,Kota Depok,kota,2025,2168.0,1.12,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3276000,Kota Depok,kota,2026,2173.3,0.97,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3277000,Kota Cimahi,kota,2020,568.4,0.48,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3277000,Kota Cimahi,kota,2021,571.6,0.76,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3277000,Kota Cimahi,kota,2022,575.2,0.69,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3277000,Kota Cimahi,kota,2023,590.8,1.41,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3277000,Kota Cimahi,kota,2024,598.7,1.39,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3277000,Kota Cimahi,kota,2025,606.4,1.37,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3277000,Kota Cimahi,kota,2026,614.0,1.35,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3278000,Kota Tasikmalaya,kota,2020,716.2,1.16,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3278000,Kota Tasikmalaya,kota,2021,723.9,1.45,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3278000,Kota Tasikmalaya,kota,2022,733.5,1.37,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3278000,Kota Tasikmalaya,kota,2023,741.8,1.29,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3278000,Kota Tasikmalaya,kota,2024,750.7,1.27,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3278000,Kota Tasikmalaya,kota,2025,759.4,1.24,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3278000,Kota Tasikmalaya,kota,2026,767.9,1.22,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
+3279000,Kota Banjar,kota,2020,201.0,1.34,sensus,September 2020,Sensus Penduduk 2020,https://jabar.bps.go.id/id/statistics-table/2/NzMwIzI=/tabel.html
+3279000,Kota Banjar,kota,2021,203.4,1.62,proyeksi,Juni 2021,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3279000,Kota Banjar,kota,2022,206.5,1.55,proyeksi,Juni 2022,Proyeksi Penduduk Interim 2020-2023,https://ciamiskab.bps.go.id/id/statistics-table/2/MTY1IzI=/tabel.html
+3279000,Kota Banjar,kota,2023,207.5,1.17,proyeksi,Juni 2023,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2023
+3279000,Kota Banjar,kota,2024,209.8,1.15,proyeksi,Juni 2024,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2024
+3279000,Kota Banjar,kota,2025,212.0,1.13,proyeksi,Juni 2025,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2025
+3279000,Kota Banjar,kota,2026,214.1,1.11,proyeksi,Juni 2026,Proyeksi Penduduk Kabupaten/Kota Provinsi Jawa Barat 2020-2035,https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026
