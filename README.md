@@ -1,7 +1,7 @@
 ![Fibonacci · Analisis Kompleksitas Algoritma](.github/assets/fibonacci.svg)
 
 <p align="center">
-  <a href="#mulai"><strong>Mulai cepat</strong></a> &nbsp; · &nbsp;
+  <a href="https://fibonacci-aka.vercel.app"><strong>Buka Website</strong></a> &nbsp; · &nbsp;
   <a href="#uji"><strong>Laboratorium</strong></a> &nbsp; · &nbsp;
   <a href="#model"><strong>Model penduduk</strong></a> &nbsp; · &nbsp;
   <a href="#metode"><strong>Metode</strong></a> &nbsp; · &nbsp;
@@ -13,27 +13,11 @@
 
 Proyek ini merupakan Tugas Besar Analisis Kompleksitas Algoritma. Seluruh perhitungan berjalan di peramban menggunakan fungsi kelompok di [core.js](dist/core.js) dan [data.js](dist/data.js).
 
-<a id="mulai"></a>
-## 🚀 Mulai cepat
+## 🌐 Website
 
-1. [Unduh branch main](https://github.com/raiju365/tubes-aka-fibonacci/archive/refs/heads/main.zip) dan ekstrak arsipnya.
-2. Buka [dist/index.html](dist/index.html) dari folder hasil ekstraksi. Biarkan berkas lain di dalam folder yang sama.
-3. Pilih **Keduanya**, atur **n = 10**, lalu klik **Jalankan uji**. Hasilnya **F(10) = 55** dengan 11 baris pengukuran untuk n = 0 sampai 10.
+**[fibonacci-aka.vercel.app](https://fibonacci-aka.vercel.app)**
 
-Saat Laboratorium dibuka, panel hasil menampilkan spiral Fibonacci. Grafik, tabel, dan tombol unduh muncul setelah pengujian selesai. Untuk presentasi, gunakan tombol layar penuh jika tersedia di peramban dan tekan **Esc** untuk keluar.
-
-<details>
-<summary><strong>Menjalankan proyek melalui Git dan server lokal</strong></summary>
-
-```sh
-git clone --branch main https://github.com/raiju365/tubes-aka-fibonacci.git
-cd tubes-aka-fibonacci
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Di Windows, kamu juga bisa menggunakan `py -m http.server 8000 --bind 127.0.0.1`. Buka [Laboratorium](http://127.0.0.1:8000/dist/) dan tekan **Ctrl + C** di terminal untuk menghentikan server.
-
-</details>
+Aplikasi dapat digunakan langsung melalui peramban tanpa mengunduh repository atau melakukan instalasi.
 
 <a id="uji"></a>
 ## 📊 Laboratorium
@@ -58,7 +42,7 @@ Masukkan indeks bulat dari **0 hingga 35** melalui kolom angka, penggeser, atau 
 
 Buka **Dataset**, lalu pilih wilayah, periode, dan algoritma. Tabel langsung memperbarui jumlah penduduk referensi BPS, hasil model, serta selisih dalam **jiwa**. Klik angka di kolom **Uji n** untuk membawa indeks tahun tersebut ke Laboratorium. Tombol unduh pada halaman ini menyimpan hasil pemodelan beserta MAE dan MAPE.
 
-[Dataset kelompok](dataset.csv) mencakup 196 catatan untuk 28 wilayah selama 2020 sampai 2026. Cakupannya meliputi Provinsi Jawa Barat dan 27 kabupaten/kota. Aplikasi memakai salinan data di [data.js](dist/data.js) agar dapat berjalan secara lokal. Periode utama **2023–2026** dan lima subperiode lainnya menggunakan seri proyeksi BPS yang sama.
+[Dataset kelompok](dataset.csv) mencakup 196 catatan untuk 28 wilayah selama 2020 sampai 2026. Cakupannya meliputi Provinsi Jawa Barat dan 27 kabupaten/kota. Aplikasi memakai salinan data di [data.js](dist/data.js) untuk menjalankan pemodelan langsung di peramban. Periode utama **2023–2026** dan lima subperiode lainnya menggunakan seri proyeksi BPS yang sama.
 
 **Cara menghitung model**
 
@@ -109,13 +93,6 @@ Pengukuran mencakup biaya perulangan dan penjumlahan hasil. Gunakan perangkat da
 <a id="tes"></a>
 ## 🧪 Pengujian
 
-Jalankan kedua perintah berikut dari direktori utama proyek dengan Node.js.
-
-```sh
-node test.js
-node test-integration.js
-```
-
 [Tes algoritma](test.js) memeriksa nilai Fibonacci, kesesuaian kedua fungsi, serta batas masukan. [Tes integrasi](test-integration.js) mencocokkan data wilayah dengan CSV dan memeriksa nilai model, selisih, MAE, serta MAPE untuk 28 wilayah × 6 periode × 2 algoritma.
 
 <a id="tim"></a>
@@ -127,4 +104,4 @@ node test-integration.js
 | **2** | Data BPS dan fungsi pemodelan | [dataset.csv](dataset.csv) · [data.js](dist/data.js) |
 | **3** | Antarmuka, integrasi, visualisasi, tes integrasi, dan dokumentasi | [index.html](dist/index.html) · [ui.js](dist/ui.js) · [style.css](dist/style.css) · [app.js](dist/app.js) · [test-integration.js](test-integration.js) · [README.md](README.md) |
 
-Berkas [benchmark_reference.py](benchmark_reference.py) berisi benchmark Python pembanding Anggota 1. Jalankan `python benchmark_reference.py` secara terpisah. Pengukuran di website tetap berjalan melalui JavaScript.
+Berkas [benchmark_reference.py](benchmark_reference.py) berisi benchmark Python pembanding Anggota 1. Pengukuran di website tetap berjalan melalui JavaScript.
