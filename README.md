@@ -20,7 +20,7 @@ Proyek ini merupakan Tugas Besar Analisis Kompleksitas Algoritma. Seluruh perhit
 2. Buka [dist/index.html](dist/index.html) dari folder hasil ekstraksi. Biarkan berkas lain di dalam folder yang sama.
 3. Pilih **Keduanya**, atur **n = 10**, lalu klik **Jalankan uji**. Hasilnya **F(10) = 55** dengan 11 baris pengukuran untuk n = 0 sampai 10.
 
-Aplikasi menunggu kamu memulai pengujian. Untuk presentasi, gunakan tombol layar penuh jika tersedia di peramban dan tekan **Esc** untuk keluar.
+Saat Laboratorium dibuka, panel hasil menampilkan spiral Fibonacci. Grafik, tabel, dan tombol unduh muncul setelah pengujian selesai. Untuk presentasi, gunakan tombol layar penuh jika tersedia di peramban dan tekan **Esc** untuk keluar.
 
 <details>
 <summary><strong>Menjalankan proyek melalui Git dan server lokal</strong></summary>
@@ -44,7 +44,7 @@ Di Windows, kamu juga bisa menggunakan `py -m http.server 8000 --bind 127.0.0.1`
 | **Rekursif** | `fibonacciRecursive(n)` | Waktu rekursif |
 | **Keduanya** | Kedua fungsi secara bergantian | Dua seri waktu yang bisa dibandingkan |
 
-Masukkan indeks bulat dari **0 hingga 35** melalui kolom angka, penggeser, atau tombol pilihan cepat. Tekan **Jalankan uji** setiap kali ingin mengukur ulang. Pergantian algoritma menghapus hasil lama agar setiap tampilan sesuai dengan pilihan aktif.
+Masukkan indeks bulat dari **0 hingga 35** melalui kolom angka, penggeser, atau tombol pilihan cepat. Tekan **Jalankan uji** setiap kali ingin mengukur ulang. Saat algoritma diganti, hasil sebelumnya akan dihapus. **Atur ulang** mengembalikan indeks ke 30 dan membersihkan hasil tanpa mengubah pilihan algoritma.
 
 - **Grafik** menampilkan indeks pada sumbu horizontal dan waktu per pemanggilan dalam milidetik pada sumbu vertikal. Arahkan penunjuk atau sentuh grafik untuk melihat nilai tiap indeks.
 - **Tabel** menampilkan angka yang lebih rinci. Gunakan **Sebelumnya** dan **Berikutnya** untuk berpindah halaman.
@@ -80,7 +80,7 @@ Untuk contoh tersebut, **MAE = 5.806.633,33 jiwa** dan **MAPE = 227,05%**. Tahun
 > [!IMPORTANT]
 > Model ini digunakan untuk menguji kecocokan pola Fibonacci dengan data penduduk. Contoh Kota Bandung memperlihatkan pertumbuhan model jauh melampaui proyeksi BPS. Kedua algoritma menghasilkan nilai yang sama, sehingga perbedaan waktu eksekusi tidak mengubah akurasi model.
 
-Untuk periode analisis, total provinsi mengacu pada [BPS pusat, Proyeksi Penduduk Indonesia 2020–2050](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026). Angka kabupaten dan kota mengacu pada [BPS Provinsi Jawa Barat, Proyeksi Penduduk 2020–2035](https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026). Klik tahun di bawah tabel untuk membuka sumber yang sesuai. Nilai asli dalam ribu jiwa dikalikan 1.000 saat ditampilkan atau diekspor. MAPE tetap dalam persen.
+Untuk periode analisis, total provinsi mengacu pada [BPS pusat, Proyeksi Penduduk Indonesia 2020–2050](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026). Angka kabupaten dan kota mengacu pada [BPS Provinsi Jawa Barat, Proyeksi Penduduk 2020–2035](https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026). Klik tahun pada bagian sumber BPS untuk membuka sumber yang sesuai. Nilai asli dalam ribu jiwa dikalikan 1.000 saat ditampilkan atau diekspor. MAPE tetap dalam persen.
 
 <a id="metode"></a>
 ## 🔬 Metode dan kompleksitas
@@ -125,6 +125,6 @@ node test-integration.js
 | :--- | :--- | :--- |
 | **1** | Algoritma dan pengujian Fibonacci | [core.js](dist/core.js) · [test.js](test.js) |
 | **2** | Data BPS dan fungsi pemodelan | [dataset.csv](dataset.csv) · [data.js](dist/data.js) |
-| **3** | Antarmuka, integrasi, visualisasi, tes integrasi, dan dokumentasi | [index.html](dist/index.html) · [style.css](dist/style.css) · [app.js](dist/app.js) · [test-integration.js](test-integration.js) · [README.md](README.md) |
+| **3** | Antarmuka, integrasi, visualisasi, tes integrasi, dan dokumentasi | [index.html](dist/index.html) · [ui.js](dist/ui.js) · [style.css](dist/style.css) · [app.js](dist/app.js) · [test-integration.js](test-integration.js) · [README.md](README.md) |
 
 Berkas [benchmark_reference.py](benchmark_reference.py) untuk pengukuran pembanding Anggota 1 masih kosong. Pengukuran di website berjalan melalui JavaScript.
