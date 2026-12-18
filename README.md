@@ -121,10 +121,10 @@ node test-integration.js
 <a id="tim"></a>
 ## 🧩 Pembagian tugas
 
-| Anggota | Tanggung jawab | Berkas |
-| :--- | :--- | :--- |
-| **1** | Algoritma dan pengujian Fibonacci | [core.js](dist/core.js) · [test.js](test.js) |
-| **2** | Data BPS dan fungsi pemodelan | [dataset.csv](dataset.csv) · [data.js](dist/data.js) |
-| **3** | Antarmuka, integrasi, visualisasi, tes integrasi, dan dokumentasi | [index.html](dist/index.html) · [ui.js](dist/ui.js) · [style.css](dist/style.css) · [app.js](dist/app.js) · [test-integration.js](test-integration.js) · [README.md](README.md) |
+| Anggota | Nama | NIM | Tanggung jawab | Berkas |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | Fikri Maulana | `103012500240` | Algoritma dan pengujian Fibonacci | [core.js](dist/core.js) · [test.js](test.js) |
+| **2** | Rafli Arya Adiyatma | `103012530022` | Data BPS dan fungsi pemodelan | [dataset.csv](dataset.csv) · [data.js](dist/data.js) |
+| **3** | Fahmi Aufa | `103012500199` | Antarmuka, integrasi, visualisasi, tes integrasi, dan dokumentasi | [index.html](dist/index.html) · [ui.js](dist/ui.js) · [style.css](dist/style.css) · [app.js](dist/app.js) · [test-integration.js](test-integration.js) · [README.md](README.md) |
 
 Berkas [benchmark_reference.py](benchmark_reference.py) berisi benchmark Python pembanding Anggota 1. Jalankan `python benchmark_reference.py` secara terpisah. Pengukuran di website tetap berjalan melalui JavaScript.
