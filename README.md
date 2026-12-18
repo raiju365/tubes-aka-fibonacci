@@ -2,32 +2,28 @@
 
 <p align="center">
   <a href="#mulai"><strong>Mulai cepat</strong></a> &nbsp; · &nbsp;
-  <a href="#uji"><strong>Panduan uji</strong></a> &nbsp; · &nbsp;
+  <a href="#uji"><strong>Laboratorium</strong></a> &nbsp; · &nbsp;
+  <a href="#model"><strong>Model penduduk</strong></a> &nbsp; · &nbsp;
   <a href="#metode"><strong>Metode</strong></a> &nbsp; · &nbsp;
-  <a href="#tim"><strong>Ruang tim</strong></a>
+  <a href="#tes"><strong>Pengujian</strong></a> &nbsp; · &nbsp;
+  <a href="#tim"><strong>Tim</strong></a>
 </p>
 
-**Laboratorium Fibonacci** memperlihatkan bagaimana waktu eksekusi dua algoritma berubah saat indeks Fibonacci bertambah. Keduanya menghasilkan bilangan yang sama, tetapi berapa lama waktu yang dibutuhkan masing-masing untuk menghitungnya?
+**Berapa lama dua algoritma menghitung bilangan Fibonacci yang sama?** Di Laboratorium, kamu bisa mengukur waktu eksekusi masing-masing algoritma. Di halaman Dataset, kamu bisa melihat seberapa jauh model Fibonacci menyimpang dari data penduduk Jawa Barat.
 
-Proyek ini dikembangkan untuk Tugas Besar Analisis Kompleksitas Algoritma. Seluruh pengukuran berlangsung langsung di peramban.
-
-> [!NOTE]
-> **Status saat ini · Mode demo**  
-> Grafik, tabel, dan ekspor CSV sudah dapat dicoba dengan algoritma lokal. Integrasi algoritma tim dan dataset kependudukan masih menunggu berkas dari masing-masing anggota.
+Proyek ini merupakan Tugas Besar Analisis Kompleksitas Algoritma. Seluruh perhitungan berjalan di peramban menggunakan fungsi kelompok di [core.js](dist/core.js) dan [data.js](dist/data.js).
 
 <a id="mulai"></a>
 ## 🚀 Mulai cepat
 
-[**Unduh proyek (.zip)**](https://github.com/raiju365/tubes-aka-fibonacci/archive/refs/heads/website.zip), ekstrak berkasnya, lalu buka [`dist/index.html`](dist/index.html) di peramban. Mode demo dapat berjalan tanpa instalasi tambahan.
+1. [Unduh branch website](https://github.com/raiju365/tubes-aka-fibonacci/archive/refs/heads/website.zip) dan ekstrak arsipnya.
+2. Buka [dist/index.html](dist/index.html) dari folder hasil ekstraksi. Biarkan berkas lain di dalam folder yang sama.
+3. Pilih **Keduanya**, atur **n = 10**, lalu klik **Jalankan uji**. Hasilnya **F(10) = 55** dengan 11 baris pengukuran untuk n = 0 sampai 10.
 
-Gunakan ikon layar penuh di kanan atas untuk menampilkan grafik saat presentasi. Tekan **Esc** untuk kembali jika peramban mendukung mode ini.
-
-Saat halaman terbuka, aplikasi otomatis menguji indeks 0 hingga 30. Jika pengujian selesai, bagian **Hasil** akan menampilkan **F(30) = 832.040**.
+Aplikasi menunggu kamu memulai pengujian. Untuk presentasi, gunakan tombol layar penuh jika tersedia di peramban dan tekan **Esc** untuk keluar.
 
 <details>
 <summary><strong>Menjalankan proyek melalui Git dan server lokal</strong></summary>
-
-Gunakan cara ini saat mengembangkan aplikasi atau membaca `dataset.csv` melalui `fetch`. Siapkan Git dan Python 3, lalu jalankan perintah berikut dari terminal.
 
 ```sh
 git clone --branch website https://github.com/raiju365/tubes-aka-fibonacci.git
@@ -35,132 +31,100 @@ cd tubes-aka-fibonacci
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Di Windows, gunakan `py -m http.server 8000 --bind 127.0.0.1` jika perintah `python` tidak tersedia.
-
-Buka [aplikasi di peramban](http://127.0.0.1:8000/dist/). Untuk menghentikan server, tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> di terminal.
+Di Windows, kamu juga bisa menggunakan `py -m http.server 8000 --bind 127.0.0.1`. Buka [Laboratorium](http://127.0.0.1:8000/dist/) dan tekan **Ctrl + C** di terminal untuk menghentikan server.
 
 </details>
 
 <a id="uji"></a>
-## 📊 Panduan pengujian
+## 📊 Laboratorium
 
-Coba mulai dari **n = 10**, lalu ulangi dengan **n = 30**. Perhatikan perubahan waktu eksekusi kedua algoritma saat indeks bertambah.
+| Pilihan | Fungsi yang diukur | Hasil pada grafik, tabel, dan CSV |
+| :--- | :--- | :--- |
+| **Iteratif** | `fibonacciIterative(n)` | Waktu iteratif |
+| **Rekursif** | `fibonacciRecursive(n)` | Waktu rekursif |
+| **Keduanya** | Kedua fungsi secara bergantian | Dua seri waktu yang bisa dibandingkan |
 
-| Langkah | Cara menggunakan aplikasi |
-| :--- | :--- |
-| **01 · Tentukan indeks** | Masukkan bilangan bulat dari 0 hingga 35. Gunakan kolom angka, penggeser, atau tombol pilihan cepat. Tombol ↺ mengembalikan indeks ke 30. |
-| **02 · Jalankan uji** | Klik **Jalankan uji**. Aplikasi mengukur kedua algoritma untuk setiap indeks dari 0 hingga nilai yang dipilih. |
-| **03 · Bandingkan hasil** | Arahkan penunjuk ke **Grafik** untuk melihat waktu pada satu indeks. Buka **Tabel** untuk membandingkan seluruh hasil dalam milidetik (ms). |
-| **04 · Simpan hasil** | Klik ikon unduh di samping **Tabel** untuk menyimpan hasil pengujian terakhir dalam format CSV. |
+Masukkan indeks bulat dari **0 hingga 35** melalui kolom angka, penggeser, atau tombol pilihan cepat. Tekan **Jalankan uji** setiap kali ingin mengukur ulang. Pergantian algoritma menghapus hasil lama agar setiap tampilan sesuai dengan pilihan aktif.
+
+- **Grafik** menampilkan indeks pada sumbu horizontal dan waktu per pemanggilan dalam milidetik pada sumbu vertikal. Arahkan penunjuk atau sentuh grafik untuk melihat nilai tiap indeks.
+- **Tabel** menampilkan angka yang lebih rinci. Gunakan **Sebelumnya** dan **Berikutnya** untuk berpindah halaman.
+- **Unduh CSV** menyimpan semua indeks dalam pengujian terakhir. Kolomnya mencakup `n`, `fibonacci`, waktu terpilih dalam `iterative_ms` atau `recursive_ms`, serta `mode` bernilai `core`.
 
 > [!TIP]
-> Garis iteratif bisa terlihat menyatu dengan sumbu horizontal karena waktunya sangat kecil dibandingkan waktu rekursif. Buka **Tabel** untuk melihat nilainya dengan lebih teliti.
+> Coba bandingkan n = 10 dengan n = 30. Jika garis iteratif tampak berimpit dengan nol, buka tabel untuk membaca waktu yang sangat kecil.
 
-<details>
-<summary><strong>Arti setiap kolom dalam berkas CSV</strong></summary>
+<a id="model"></a>
+## 🗺️ Model kependudukan
 
-| Kolom | Keterangan |
-| :--- | :--- |
-| `n` | Indeks Fibonacci yang diuji |
-| `fibonacci` | Nilai F(n) yang dihasilkan kedua algoritma |
-| `iterative_ms` | Waktu eksekusi algoritma iteratif dalam ms |
-| `recursive_ms` | Waktu eksekusi algoritma rekursif dalam ms |
-| `mode` | `demo` untuk algoritma lokal atau `core` untuk algoritma tim |
+Buka **Dataset**, lalu pilih wilayah, periode, dan algoritma. Tabel langsung memperbarui jumlah penduduk referensi BPS, hasil model, serta selisih dalam **jiwa**. Klik angka di kolom **Uji n** untuk membawa indeks tahun tersebut ke Laboratorium. Tombol unduh pada halaman ini menyimpan hasil pemodelan beserta MAE dan MAPE.
 
-Berkas CSV menggunakan koma sebagai pemisah kolom dan titik sebagai tanda desimal. Untuk menganalisis implementasi kelompok, gunakan hasil dengan nilai `core` pada kolom `mode`.
+[Dataset kelompok](dataset.csv) mencakup 196 catatan untuk 28 wilayah selama 2020 sampai 2026. Cakupannya meliputi Provinsi Jawa Barat dan 27 kabupaten/kota. Aplikasi memakai salinan data di [data.js](dist/data.js) agar dapat berjalan secara lokal. Periode utama **2023–2026** dan lima subperiode lainnya menggunakan seri proyeksi BPS yang sama.
 
-</details>
+**Cara menghitung model**
+
+Fungsi `hitungDeviasi(kode, fibonacci, awal, akhir)` menggunakan penduduk tahun dasar sebagai nilai awal. Jika tahun pengamatan berjarak t tahun dari tahun dasar, indeksnya adalah n = t + 2. Hasil model adalah penduduk tahun dasar dikali F(n). Saat **Keduanya** dipilih, aplikasi menjalankan fungsi tersebut dengan kedua algoritma dan memeriksa kesamaan hasil sebelum menampilkan satu tabel.
+
+| Tahun | n | BPS Kota Bandung (jiwa) | Model Fibonacci (jiwa) | Selisih (jiwa) |
+| ---: | ---: | ---: | ---: | ---: |
+| 2023 | 2 | 2.506.600 | 2.506.600 | 0 |
+| 2024 | 3 | 2.528.200 | 5.013.200 | +2.485.000 |
+| 2025 | 4 | 2.548.800 | 7.519.800 | +4.971.000 |
+| 2026 | 5 | 2.569.100 | 12.533.000 | +9.963.900 |
+
+Untuk contoh tersebut, **MAE = 5.806.633,33 jiwa** dan **MAPE = 227,05%**. Tahun 2023 menjadi titik awal sehingga hanya tiga tahun berikutnya yang masuk perhitungan.
+
+- **Selisih** diperoleh dari hasil model dikurangi jumlah penduduk BPS. Nilai positif berarti model lebih tinggi.
+- **MAE** adalah rata-rata nilai absolut selisih dalam jiwa.
+- **MAPE** adalah rata-rata persentase kesalahan absolut terhadap jumlah penduduk BPS setiap tahun.
+
+> [!IMPORTANT]
+> Model ini digunakan untuk menguji kecocokan pola Fibonacci dengan data penduduk. Contoh Kota Bandung memperlihatkan pertumbuhan model jauh melampaui proyeksi BPS. Kedua algoritma menghasilkan nilai yang sama, sehingga perbedaan waktu eksekusi tidak mengubah akurasi model.
+
+Untuk periode analisis, total provinsi mengacu pada [BPS pusat, Proyeksi Penduduk Indonesia 2020–2050](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026). Angka kabupaten dan kota mengacu pada [BPS Provinsi Jawa Barat, Proyeksi Penduduk 2020–2035](https://jabar.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/tabel.html?year=2026). Klik tahun di bawah tabel untuk membuka sumber yang sesuai. Nilai asli dalam ribu jiwa dikalikan 1.000 saat ditampilkan atau diekspor. MAPE tetap dalam persen.
 
 <a id="metode"></a>
 ## 🔬 Metode dan kompleksitas
 
-Deret Fibonacci dimulai dari **F(0) = 0** dan **F(1) = 1**. Setiap suku berikutnya merupakan jumlah dua suku sebelumnya. Perbedaan kedua algoritma terletak pada cara memperoleh dua nilai tersebut.
+Deret dimulai dari F(0) = 0 dan F(1) = 1. Untuk n ≥ 2, setiap suku adalah jumlah dua suku sebelumnya.
 
 | Algoritma | Cara kerja | Waktu | Ruang tambahan |
 | :--- | :--- | :---: | :---: |
-| **Iteratif** | Memperbarui dua nilai terakhir pada setiap putaran. | Θ(n) | Θ(1) |
-| **Rekursif** | Menghitung F(n − 1) dan F(n − 2) tanpa menyimpan hasil sebelumnya. | Θ(φⁿ) | Θ(n) |
+| **Iteratif** | Memperbarui dua nilai terakhir pada setiap putaran | Θ(n) | Θ(1) |
+| **Rekursif** | Memanggil F(n − 1) dan F(n − 2) tanpa menyimpan hasil sebelumnya | Θ(φⁿ) | Θ(n) |
 
-Nilai φ sekitar 1,618. Pada rekursi langsung, satu nilai dapat dihitung berkali-kali. Misalnya, saat menghitung F(5), kedua cabang rekursi membutuhkan F(3). Pengulangan ini membuat jumlah pemanggilan fungsi meningkat pesat. Karena itu, aplikasi membatasi pengujian hingga **n = 35**.
+Nilai φ sekitar 1,618. Jumlah panggilan rekursif tumbuh secara eksponensial. Laboratorium membatasi kedua pilihan hingga n = 35 agar rentang pengujiannya sama.
 
 <details>
 <summary><strong>Bagaimana satu titik pada grafik dihitung?</strong></summary>
 
-1. Aplikasi memanggil setiap fungsi sekali untuk memeriksa hasilnya terhadap nilai acuan Fibonacci.
-2. Untuk setiap indeks, aplikasi mengukur waktu dengan `performance.now()` dalam tiga sesi terpisah.
-3. Di setiap sesi, jumlah pemanggilan per kelompok bertambah dua kali lipat hingga durasi mencapai 1 ms atau jumlah pemanggilan mencapai 1.048.575.
-4. Durasi setiap sesi dibagi dengan jumlah pemanggilan. **Median dari ketiga rata-rata** tersebut menjadi nilai yang ditampilkan pada grafik.
+1. Aplikasi memanggil fungsi terpilih satu kali untuk memeriksa hasilnya sebelum pengukuran.
+2. Pada setiap indeks, aplikasi mengukur waktu dengan `performance.now()` dalam tiga sesi.
+3. Jumlah pemanggilan per kelompok berlipat dua hingga durasi sesi mencapai 1 ms atau total pemanggilan mencapai 1.048.575.
+4. Durasi setiap sesi dibagi dengan jumlah pemanggilan. Grafik menampilkan median dari ketiga rata-rata tersebut.
 
-Pengukuran mencakup waktu perulangan dan penjumlahan hasil. Aplikasi menggambar grafik setelah pengukuran selesai.
-
-Untuk memperoleh hasil yang lebih konsisten, gunakan perangkat dan peramban yang sama, tutup aplikasi berat, lalu ulangi pengujian. Sajikan hasil pengukuran Python dan JavaScript secara terpisah karena lingkungan eksekusinya berbeda.
+Pengukuran mencakup biaya perulangan dan penjumlahan hasil. Gunakan perangkat dan peramban yang sama, tutup aplikasi berat, lalu ulangi pengujian untuk membandingkan hasil.
 
 </details>
+
+<a id="tes"></a>
+## 🧪 Pengujian
+
+Jalankan kedua perintah berikut dari direktori utama proyek dengan Node.js.
+
+```sh
+node test.js
+node test-integration.js
+```
+
+[Tes algoritma](test.js) memeriksa nilai Fibonacci, kesesuaian kedua fungsi, serta batas masukan. [Tes integrasi](test-integration.js) mencocokkan data wilayah dengan CSV dan memeriksa nilai model, selisih, MAE, serta MAPE untuk 28 wilayah × 6 periode × 2 algoritma.
 
 <a id="tim"></a>
-## 🧩 Ruang tim
+## 🧩 Pembagian tugas
 
-| Penanggung jawab | Lingkup pekerjaan | Berkas |
+| Anggota | Tanggung jawab | Berkas |
 | :--- | :--- | :--- |
-| **Anggota 1** | Implementasi algoritma, pengujian, dan pengukuran pembanding dengan Python | [core.js](dist/core.js) · [test.js](test.js) · [benchmark_reference.py](benchmark_reference.py) |
-| **Anggota 2** | Pengumpulan data resmi, pengolahan data, dan penentuan indeks | [dataset.csv](dataset.csv) · [data.js](dist/data.js) |
-| **Anggota 3** | Antarmuka, integrasi, visualisasi hasil, dan dokumentasi | [index.html](dist/index.html) · [style.css](dist/style.css) · [app.js](dist/app.js) · [README.md](README.md) |
+| **1** | Algoritma dan pengujian Fibonacci | [core.js](dist/core.js) · [test.js](test.js) |
+| **2** | Data BPS dan fungsi pemodelan | [dataset.csv](dataset.csv) · [data.js](dist/data.js) |
+| **3** | Antarmuka, integrasi, visualisasi, tes integrasi, dan dokumentasi | [index.html](dist/index.html) · [style.css](dist/style.css) · [app.js](dist/app.js) · [test-integration.js](test-integration.js) · [README.md](README.md) |
 
-<details>
-<summary><strong>Integrasi algoritma · core.js</strong></summary>
-
-Hubungkan kedua fungsi di akhir `dist/core.js`. Sesuaikan nama fungsi di sisi kanan dengan implementasi tim.
-
-```js
-if (typeof window !== 'undefined') {
-  window.FibonacciCore = {
-    iterative: fibonacciIterative,
-    recursive: fibonacciRecursive
-  };
-}
-```
-
-Kedua fungsi harus berjalan secara sinkron, menerima indeks bulat `n`, dan mengembalikan nilai bertipe `Number`. Hindari pencetakan ke konsol selama pengukuran. Jika berkas yang sama digunakan di Node.js, periksa ketersediaan `module` sebelum mengakses `module.exports`.
-
-Aplikasi juga mengenali pasangan fungsi global `fibonacciIterative` dan `fibonacciRecursive`, atau `fibIterative` dan `fibRecursive`. Jika salah satu fungsi belum tersedia, kedua pengukuran tetap menggunakan algoritma lokal di `dist/app.js`.
-
-</details>
-
-<details>
-<summary><strong>Integrasi data kependudukan · data.js</strong></summary>
-
-Dari halaman `/dist/`, gunakan jalur `../dataset.csv` untuk membaca data. Setelah pengolahan selesai, isi `sourceNameAndUrl` dengan nama dan tautan sumber resmi serta `processedRows` dengan daftar baris hasil pengolahan.
-
-```js
-window.FibonacciData = {
-  source: sourceNameAndUrl,
-  rows: processedRows
-};
-
-window.dispatchEvent(new Event('fibonacci-data-ready'));
-```
-
-| Properti per baris | Isi |
-| :--- | :--- |
-| `region` | Nama wilayah |
-| `year` | Tahun pengamatan |
-| `population` | Jumlah penduduk dalam bilangan bulat |
-| `n` | Indeks Fibonacci berupa bilangan bulat dari 0 hingga 35 |
-
-Dokumentasikan cara menentukan `n` dari data sesuai ketentuan tugas. Jumlah penduduk ditampilkan sebagai konteks. Pengujian menggunakan indeks `n` yang disediakan tim data.
-
-Setelah data tersedia, buka **Dataset**, pilih indeks pada salah satu baris, lalu klik **Jalankan uji** di halaman **Laboratorium**.
-
-</details>
-
-<details>
-<summary><strong>Daftar pemeriksaan setelah penggabungan kode</strong></summary>
-
-- [ ] Label **Algoritma tim** muncul di bawah tombol **Jalankan uji**.
-- [ ] Kedua algoritma menghasilkan F(0) = 0, F(1) = 1, F(10) = 55, dan F(35) = 9.227.465.
-- [ ] Aplikasi menolak bilangan negatif, pecahan, dan indeks di atas 35.
-- [ ] Sumber dan isi tabel kependudukan sesuai dengan CSV resmi.
-- [ ] Pemilihan baris pada halaman **Dataset** mengisi indeks yang sesuai.
-- [ ] Pengujian n = 10 menghasilkan 11 baris data pada tabel dan CSV. Seluruh baris CSV memiliki nilai `core` pada kolom `mode`.
-
-</details>
+Berkas [benchmark_reference.py](benchmark_reference.py) untuk pengukuran pembanding Anggota 1 masih kosong. Pengukuran di website berjalan melalui JavaScript.

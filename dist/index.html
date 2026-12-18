@@ -64,6 +64,14 @@
           <circle cx="0" cy="240" r="5" fill="var(--accent)"/>
         </svg>
       </div>
+      <fieldset id="choices">
+        <legend>Pilih algoritma</legend>
+        <div>
+          <label><input type="radio" name="algorithm" value="iter"><span>Iteratif</span></label>
+          <label><input type="radio" name="algorithm" value="recur"><span>Rekursif</span></label>
+          <label><input type="radio" name="algorithm" value="both" checked><span>Keduanya</span></label>
+        </div>
+      </fieldset>
       <div class="controls">
         <div class="row">
           <label for="number">Indeks Fibonacci (n)</label>
@@ -80,61 +88,70 @@
           <button type="button">5</button><button type="button">10</button><button type="button">20</button><button type="button">30</button><button type="button">35</button>
         </div>
         <button class="primary" id="run"><span>Jalankan uji</span></button>
-        <small id="mode"></small>
+        <small id="mode">Algoritma tim · core.js</small>
       </div>
     </form>
     <div class="results">
         <div class="row toolbar">
           <h2><span>Waktu eksekusi</span></h2>
           <div class="actions">
-            <div class="switch" id="viewSwitch"><button id="graphBtn" aria-pressed="true"><svg class="ico"><use href="#chart"/></svg>Grafik</button><button id="tableBtn" aria-pressed="false"><svg class="ico"><use href="#grid"/></svg>Tabel</button><span class="marker" aria-hidden="true"></span></div>
+            <div class="switch" id="viewSwitch"><button id="graphBtn" aria-pressed="true"><svg class="ico"><use href="#chart"/></svg>Grafik</button><button id="tableBtn" disabled aria-pressed="false"><svg class="ico"><use href="#grid"/></svg>Tabel</button><span class="marker" aria-hidden="true"></span></div>
             <button class="iconBtn" id="export" aria-label="Unduh CSV" title="Unduh CSV" disabled><svg class="ico"><use href="#download"/></svg></button>
           </div>
         </div>
-        <div class="legend" id="legend"><span>Iteratif</span><span>Rekursif</span><small id="extent"></small></div>
+        <div class="legend" id="legend"><span data-series="iter">Iteratif</span><span data-series="recur">Rekursif</span><small id="extent"></small></div>
         <div class="pager" id="resultsPager" hidden>
           <span aria-live="polite"></span>
           <button type="button">Sebelumnya</button>
           <button type="button">Berikutnya</button>
         </div>
-        <div id="plot"><svg id="graph" role="img" aria-label="Grafik waktu rata-rata per pemanggilan dalam milidetik. Nilai lengkap ada di tampilan tabel."></svg><div id="tip" hidden></div></div>
+        <div id="plot">
+          <div id="startHint">
+            <div class="formula">F(n) = F(n − 1) + F(n − 2)</div>
+            <p>Pilih algoritma dan indeks, lalu tekan <b>Jalankan uji</b>.</p>
+          </div>
+          <svg id="graph" hidden role="img" aria-label="Grafik waktu rata-rata per pemanggilan dalam milidetik. Nilai lengkap ada di tampilan tabel."></svg><div id="tip" hidden></div></div>
         <div id="tableWrap" hidden>
           <table aria-label="Hasil pengujian">
-            <colgroup><col><col><col><col></colgroup>
-            <thead><tr><th>n</th><th>F(n)</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th></tr></thead>
+            <colgroup><col><col><col data-series="iter"><col data-series="recur"></colgroup>
+            <thead><tr><th>n</th><th>F(n)</th><th data-series="iter">Iteratif (ms)</th><th data-series="recur">Rekursif (ms)</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
         </div>
         <div id="status" role="status"></div>
     </div>
     <div class="metrics">
-      <article><h3>Hasil <span id="index"></span></h3><strong id="value">…</strong></article>
-      <article><h3 class="dot">Iteratif <span>Θ(n)</span></h3><div class="duration"><strong id="iter">…</strong><small>ms</small></div></article>
-      <article><h3 class="dot rec">Rekursif <span>Θ(φⁿ)</span></h3><div class="duration"><strong id="recur">…</strong><small>ms</small></div></article>
+      <article><h3>Hasil <span id="index"></span></h3><strong id="value">—</strong></article>
+      <article data-series="iter"><h3 class="dot">Iteratif <span>Θ(n)</span></h3><div class="duration"><strong id="iter">—</strong><small>ms</small></div></article>
+      <article data-series="recur"><h3 class="dot rec">Rekursif <span>Θ(φⁿ)</span></h3><div class="duration"><strong id="recur">—</strong><small>ms</small></div></article>
     </div>
   </section>
   <section id="dataset" class="sheet" hidden>
     <div class="sheet-heading">
-      <h2><span>Data kependudukan</span></h2>
-      <a class="primary" href="#lab">Ke laboratorium</a>
+      <h2><span>Model kependudukan</span></h2>
+      <button class="iconBtn" id="exportModel" title="Unduh CSV pemodelan" aria-label="Unduh CSV pemodelan" disabled><svg class="ico"><use href="#download"/></svg></button>
     </div>
-    <p id="source"></p>
-    <div id="pending">
-      <h3>Menggunakan data wilayah</h3>
-      <p>Setelah data tersedia, pilih wilayah dan tahun untuk mengisi indeks Fibonacci. Sementara itu, kamu bisa memasukkan indeks langsung di Laboratorium.</p>
-    </div>
+    <p id="modelError" role="alert" hidden></p>
     <div id="dataView" hidden>
-      <div class="pager" id="dataPager">
-          <span aria-live="polite"></span>
-          <button type="button">Sebelumnya</button>
-          <button type="button">Berikutnya</button>
-        </div>
-      <div class="scroll">
-        <table aria-label="Data kependudukan">
-          <thead><tr><th>Wilayah</th><th>Tahun</th><th>Penduduk</th><th>Pilih n</th></tr></thead>
+      <div class="filters">
+        <label>Wilayah<select id="region"></select></label>
+        <label>Periode<select id="period"></select></label>
+        <label>Algoritma<select id="modelChoice">
+          <option value="iter">Iteratif</option><option value="recur">Rekursif</option><option value="both" selected>Keduanya</option>
+        </select></label>
+      </div>
+      <div class="populationTable">
+        <table aria-label="Penduduk BPS dan model Fibonacci dalam jiwa">
+          <thead><tr><th>Tahun</th><th>BPS</th><th>Model</th><th>Selisih</th><th>Uji n</th></tr></thead>
           <tbody id="population"></tbody>
         </table>
       </div>
+      <div class="errors" aria-live="polite">
+        <article><h3>MAE (jiwa)</h3><strong id="mae"></strong></article>
+        <article><h3>MAPE</h3><strong id="mape"></strong></article>
+        <p id="modelNote"></p>
+      </div>
+      <p id="source"></p>
     </div>
   </section>
   <section id="metode" data-topic="iterTopic" class="sheet" hidden>

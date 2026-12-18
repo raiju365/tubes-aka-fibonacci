@@ -81,14 +81,30 @@ main, section, form, article, .results, .plate, .controls, .metrics, .comparison
   grid-template-areas: "settings results" "settings metrics";
 }
 form {
-  grid-area: settings; display: grid; grid-template-rows: auto minmax(0,1fr) auto;
+  grid-area: settings; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto;
   border-right: var(--rule); background: var(--quiet);
 }
 .intro { padding: var(--space) var(--gutter) 0 }
 .intro p { font-size: var(--body); margin-top: 1.15vh; max-width: 38ch }
-.plate { position: relative; margin: 2.7vh var(--gutter) }
+.plate { position: relative; margin: 1.65vh var(--gutter) }
 .plate svg { position: absolute; width: 100%; height: 100%; top: 0; left: 0 }
-.controls { padding: 1.5vh var(--gutter) var(--space); border-top: var(--rule) }
+.controls { padding: 1vh var(--gutter) var(--space) }
+#choices { border: 0; padding: 0 var(--gutter); margin: 0; min-width: 0 }
+#choices legend { font-size: var(--body); padding: 0; margin-bottom: .45em }
+#choices > div { display: grid; grid-template-columns: repeat(3, 1fr) }
+#choices label { position: relative; cursor: pointer; font-size: var(--label) }
+#choices input { position: absolute; top: 0; left: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: inherit }
+#choices span { display: block; border: 1px solid var(--line); padding: .53em 0; text-align: center }
+#choices label + label span { border-left: none }
+#choices input:checked + span { background: var(--ink); color: var(--paper) }
+#choices input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px }
+#startHint { height: 100%; display: grid; place-content: center; text-align: center; gap: 1em }
+#startHint p { font-size: var(--label) }
+.single .metrics { grid-template-columns: var(--result-column, 45%) 1fr }
+.single #tableWrap col:nth-child(1) { width: 15% }
+.single #tableWrap col:nth-child(2) { width: 30% }
+.single #tableWrap col:nth-child(n+3) { width: 55% }
+.legend span[hidden] + span { margin-left: 0 }
 label { font-size: var(--body); letter-spacing: -.02em }
 #restore { margin-right: -10px }
 .stepper { margin: .4vh 0 }
@@ -143,7 +159,7 @@ label { font-size: var(--body); letter-spacing: -.02em }
 #graph { position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; overflow: visible }
 #tip { position: absolute; pointer-events: none; font-size: var(--small); line-height: 1.7; color: white; background: var(--ink); padding: 9px 13px; white-space: pre-line }
 #status { min-height: 2.3em; padding: .4em var(--gutter); color: var(--muted); font-size: var(--small) }
-#tableWrap, .scroll {
+#tableWrap, .populationTable {
   min-width: 0; min-height: 0; overflow: hidden; border-top: var(--rule);
 }
 #tableWrap:not([hidden]) + #status:empty { display: none }
@@ -165,10 +181,6 @@ td { height: 2.8em; padding-top: 0; padding-bottom: 0 }
 .edge td { border-bottom: 0 }
 td:first-child, th:first-child { text-align: left }
 tbody tr:hover { background: #edede2 }
-.scroll th:first-child { width: 40% }
-.scroll th:nth-child(2) { width: 16% }
-.scroll th:nth-child(3) { width: 26% }
-.scroll button { margin-left: auto; min-height: 2.25em; color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
 .metrics {
   grid-area: metrics; display: grid; grid-template-columns: var(--result-column, 30%) var(--time-column, 35%) minmax(0,1fr);
   border-top: var(--rule);
@@ -187,13 +199,6 @@ article + article { border-left: var(--rule) }
 .sheet-heading { padding: var(--space) var(--gutter); border-bottom: var(--rule) }
 .sheet-heading h2 { font-size: clamp(36px, min(4.6vw, 8vh), 98px); letter-spacing: -.06em }
 .sheet .primary { width: auto; flex-shrink: 0; height: clamp(38px, 5.4vh, 62px); font-size: var(--label) }
-#dataset { grid-template-rows: auto auto minmax(0,1fr) }
-#source { padding: var(--space) var(--gutter) 0; overflow-wrap: anywhere }
-#source a { text-decoration: underline; text-underline-offset: 3px }
-#dataView { display: grid; grid-template-rows: auto minmax(0,1fr) }
-#dataPager { margin-top: 1.5vh }
-#pending { margin: var(--space) var(--gutter); border-top: 1px solid var(--line); padding-top: var(--space) }
-#pending p { max-width: 62ch; margin-top: .85em }
 #metode { grid-template-rows: auto auto minmax(0,1fr) auto }
 .definition, .comparison { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) }
 .definition { align-items: center }
@@ -278,7 +283,7 @@ article + article { border-left: var(--rule) }
   .metrics strong { font-size: 4.1vw }
   .duration small { font-size: 11px }
   th, td { font-size: clamp(11px, 3vw, 14px); padding-left: 5px; padding-right: 5px }
-  .scroll td { height: 3.65em }
+
   #restore { margin-right: 0 }
   .pager button { margin-left: 12px }
   #status { font-size: 11px }
@@ -352,8 +357,8 @@ article + article { border-left: var(--rule) }
   .sheet-heading h2 { grid-row: 1; padding: var(--space) var(--gutter); border-bottom: var(--rule); font-size: min(8vw, 6vh) }
   .sheet-heading a { grid-row: -2; margin: var(--space) var(--gutter); height: 40px }
   #metode { grid-template-rows: auto auto auto minmax(0,1fr) auto }
-  #dataset { grid-template-rows: auto auto minmax(0,1fr) auto }
-  .scroll { border-bottom: var(--rule) }
+
+
   .definition { display: block; padding: var(--space) var(--gutter) }
   .definition > * { padding: 0 }
   .formula { margin-bottom: .45em; font-size: 6.65vw }
@@ -372,11 +377,81 @@ article + article { border-left: var(--rule) }
   .comparison dl { padding-top: 5px; padding-bottom: 5px }
   .reading h3, .comparison article h3 { display: none }
   .formula { font-size: 3.65vw }
-  #pending p { margin-top: 4px }
+
 }
 @media (max-height: 595px) and (orientation:portrait) {
   .sheet { --space: 7px; font-size: 13px }
   .reading { grid-template-columns: 1fr }
   .reading h3, .comparison article h3 { display: none }
   .formula { font-size: 6.5vw }
+}
+
+/* The comparison uses one BPS series and fits at most four years. */
+#dataset { grid-template-rows: auto minmax(0,1fr) }
+#dataView { display: grid; grid-template-rows: auto minmax(0,1fr) auto auto }
+#exportModel { border: 1px solid var(--line) }
+#modelError { padding: var(--space) var(--gutter) }
+.filters, .errors { display: grid; grid-template-columns: 2fr 1fr 1fr }
+.filters { gap: 2vw; padding: var(--space) var(--gutter) }
+.filters label { display: grid; gap: .35em; min-width: 0; font-size: var(--label); color: var(--muted) }
+select { min-width: 0; width: 100%; font: inherit; color: var(--ink); border: 1px solid #93958b; background: transparent; padding: .55em; cursor: pointer }
+.populationTable table { height: calc(100% + 1px); font-size: var(--body) }
+.populationTable tr:last-child td { border-bottom: 0 }
+.populationTable th:first-child { width: 15% }
+.populationTable th:last-child { width: 10% }
+.populationTable button { color: var(--accent); width: 100%; justify-content: flex-end; min-height: 2em; text-decoration: underline; text-underline-offset: 3px }
+.errors { grid-template-columns: 40% 25% 35%; border-top: var(--rule); border-bottom: var(--rule); font-size: var(--label) }
+.errors > * { padding: var(--space) var(--gutter) }
+.errors h3 { letter-spacing: 0; font-size: var(--label); margin-bottom: .5em }
+.errors strong { font-size: clamp(20px,2vw,40px); font-weight: 500; letter-spacing: -.04em }
+#modelNote { border-left: var(--rule); align-self: stretch; display: flex; align-items: center }
+#source { font-size: var(--small); padding: 1.6vh var(--gutter) }
+#source a { margin-left: .6em; text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 780px) {
+  #choices { grid-column: 1 / -1; grid-row: 1; padding: 0; margin-bottom: 8px }
+  #choices legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #choices label { font-size: 13px }
+  .controls { grid-row: 2 / span 2 }
+  form { grid-template-rows: auto auto minmax(0,1fr) }
+  #startHint .formula { font-size: 6vw }
+  #startHint p { font-size: 12px }
+  .filters { padding: 1.4vh var(--gutter) }
+  .errors > * { padding: 1.5vh 2vw }
+  #modelNote { font-size: 12px }
+  #source { padding: 1vh var(--gutter) }
+}
+@media (max-width: 660px) and (orientation: portrait) {
+  #dataset .sheet-heading { display: flex; padding: var(--space) var(--gutter) }
+  #dataset h2 { padding: 0; border: 0; font-size: 6.7vw }
+  .filters { grid-template-columns: 1fr 1fr; gap: .6em }
+  .filters label:first-child { grid-column: span 2 }
+  .populationTable th, .populationTable td { padding: 0 2px; font-size: clamp(10px, 2.9vw, 14px) }
+  .errors { grid-template-columns: 65% 35%; font-size: 12px }
+  .errors > * { padding: 1.5vh var(--gutter) }
+  .errors strong { font-size: clamp(16px,5.1vw,22px) }
+  #modelNote { grid-column: span 2; border-left: 0; border-top: var(--rule) }
+  #source { font-size: 11px }
+}
+@media (max-height: 555px) {
+  #choices legend { position: absolute; clip-path: inset(50%) }
+  #choices label { font-size: 12px }
+  #choices { margin: 0 }
+  .controls { margin-top: 0 }
+  .filters { padding: 5px var(--gutter) }
+  .filters label { font-size: 12px; gap: 2px }
+  select { padding: 3px }
+  .errors > * { padding: 4px 2vw; font-size: 12px }
+  #modelNote { font-size: 11px; line-height: 1.2 }
+  .errors strong { font-size: 16px }
+  .errors h3 { font-size: 12px; margin-bottom: 0 }
+  #source { font-size: 11px; padding: 3px var(--gutter) }
+  .populationTable th, .populationTable td { height: 1.75em; padding: 0 .5em; font-size: 12px }
+  .populationTable button { min-height: 1.65em }
+  #dataset .sheet-heading { padding: 4px var(--gutter) }
+  #dataset h2 { font-size: 22px }
+  #exportModel { width: 30px; height: 30px }
+}
+@media (max-width: 780px) and (orientation: landscape) and (max-height: 520px) {
+  #choices label { font-size: 10px }
+  #startHint .formula { font-size: 4vw }
 }
