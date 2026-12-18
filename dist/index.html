@@ -20,12 +20,13 @@
   <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
 </svg>
 <header>
-  <div class="wrap bar">
+  <div class="bar">
     <span class="course">Analisis Kompleksitas Algoritma</span>
     <nav aria-label="Utama" id="navigation">
-      <a href="#lab" aria-current="page"><span aria-hidden="true">01</span>Laboratorium</a>
-      <a href="#dataset"><span aria-hidden="true">02</span>Dataset</a>
-      <a href="#metode"><span aria-hidden="true">03</span>Metode</a>
+      <a href="#lab" aria-current="page" aria-label="Laboratorium"><span aria-hidden="true"><b data-label="Laboratorium">Laboratorium</b></span></a>
+      <a href="#dataset" aria-label="Dataset"><span aria-hidden="true"><b data-label="Dataset">Dataset</b></span></a>
+      <a href="#metode" aria-label="Metode"><span aria-hidden="true"><b data-label="Metode">Metode</b></span></a>
+      <span class="marker" aria-hidden="true"></span>
     </nav>
     <div class="tools">
       <a class="github" href="https://github.com/raiju365/tubes-aka-fibonacci/tree/website" target="_blank" rel="noopener">GitHub</a>
@@ -33,7 +34,7 @@
     </div>
   </div>
 </header>
-<main class="wrap">
+<main>
   <section id="lab" aria-label="Laboratorium">
     <form id="settings">
       <div class="intro">
@@ -65,7 +66,7 @@
       </div>
       <div class="controls">
         <div class="row">
-          <label for="number">Indeks Fibonacci <i>(n)</i></label>
+          <label for="number">Indeks Fibonacci (n)</label>
           <button type="button" id="restore" class="iconBtn" aria-label="Kembalikan nilai awal" title="Kembalikan nilai awal"><svg class="ico"><use href="#reset"/></svg></button>
         </div>
         <div class="stepper">
@@ -82,68 +83,91 @@
         <small id="mode"></small>
       </div>
     </form>
-      <div class="results">
+    <div class="results">
         <div class="row toolbar">
-          <h2>Waktu eksekusi</h2>
+          <h2><span>Waktu eksekusi</span></h2>
           <div class="actions">
-            <div class="switch"><button id="graphBtn" aria-pressed="true"><svg class="ico"><use href="#chart"/></svg>Grafik</button><button id="tableBtn" aria-pressed="false"><svg class="ico"><use href="#grid"/></svg>Tabel</button></div>
+            <div class="switch" id="viewSwitch"><button id="graphBtn" aria-pressed="true"><svg class="ico"><use href="#chart"/></svg>Grafik</button><button id="tableBtn" aria-pressed="false"><svg class="ico"><use href="#grid"/></svg>Tabel</button><span class="marker" aria-hidden="true"></span></div>
             <button class="iconBtn" id="export" aria-label="Unduh CSV" title="Unduh CSV" disabled><svg class="ico"><use href="#download"/></svg></button>
           </div>
         </div>
-        <div class="legend"><span>Iteratif</span><span>Rekursif</span><small id="extent"></small></div>
+        <div class="legend" id="legend"><span>Iteratif</span><span>Rekursif</span><small id="extent"></small></div>
+        <div class="pager" id="resultsPager" hidden>
+          <span aria-live="polite"></span>
+          <button type="button">Sebelumnya</button>
+          <button type="button">Berikutnya</button>
+        </div>
         <div id="plot"><svg id="graph" role="img" aria-label="Grafik waktu rata-rata per pemanggilan dalam milidetik. Nilai lengkap ada di tampilan tabel."></svg><div id="tip" hidden></div></div>
-        <div id="tableWrap" hidden tabindex="0" aria-label="Hasil pengujian"><table><thead><tr><th>n</th><th>F(n)</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div id="tableWrap" hidden>
+          <table aria-label="Hasil pengujian">
+            <colgroup><col><col><col><col></colgroup>
+            <thead><tr><th>n</th><th>F(n)</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
         <div id="status" role="status"></div>
-      </div>
+    </div>
     <div class="metrics">
       <article><h3>Hasil <span id="index"></span></h3><strong id="value">…</strong></article>
-      <article><h3 class="dot">Iteratif <i>Θ(n)</i></h3><strong id="iter">…</strong> <small>ms</small></article>
-      <article><h3 class="dot rec">Rekursif <i>Θ(φⁿ)</i></h3><strong id="recur">…</strong> <small>ms</small></article>
+      <article><h3 class="dot">Iteratif <span>Θ(n)</span></h3><div class="duration"><strong id="iter">…</strong><small>ms</small></div></article>
+      <article><h3 class="dot rec">Rekursif <span>Θ(φⁿ)</span></h3><div class="duration"><strong id="recur">…</strong><small>ms</small></div></article>
     </div>
   </section>
   <section id="dataset" class="sheet" hidden>
-    <h2>Data kependudukan</h2>
+    <div class="sheet-heading">
+      <h2><span>Data kependudukan</span></h2>
+      <a class="primary" href="#lab">Ke laboratorium</a>
+    </div>
     <p id="source"></p>
     <div id="pending">
-      <h3>Bagaimana data akan digunakan?</h3>
-      <p>Pilih baris wilayah dan tahun untuk mengisi indeks Fibonacci. Selama data belum tersedia, masukkan indeks langsung di Laboratorium.</p>
+      <h3>Menggunakan data wilayah</h3>
+      <p>Setelah data tersedia, pilih wilayah dan tahun untuk mengisi indeks Fibonacci. Sementara itu, kamu bisa memasukkan indeks langsung di Laboratorium.</p>
     </div>
     <div id="dataView" hidden>
-      <p>Pilih satu baris untuk menguji Fibonacci dengan indeks n yang disediakan tim data. Jumlah penduduk ditampilkan sebagai konteks.</p>
-      <div class="scroll" tabindex="0" aria-label="Data kependudukan"><table><thead><tr><th>Wilayah</th><th>Tahun</th><th>Penduduk</th><th>n</th><th>Pengujian</th></tr></thead><tbody id="population"></tbody></table></div>
+      <div class="pager" id="dataPager">
+          <span aria-live="polite"></span>
+          <button type="button">Sebelumnya</button>
+          <button type="button">Berikutnya</button>
+        </div>
+      <div class="scroll">
+        <table aria-label="Data kependudukan">
+          <thead><tr><th>Wilayah</th><th>Tahun</th><th>Penduduk</th><th>Pilih n</th></tr></thead>
+          <tbody id="population"></tbody>
+        </table>
+      </div>
     </div>
-    <a class="primary" href="#lab">Kembali ke laboratorium</a>
   </section>
-  <section id="metode" class="sheet" hidden>
-    <div class="method-heading">
-      <h2>Metode pengujian</h2>
+  <section id="metode" data-topic="iterTopic" class="sheet" hidden>
+    <div class="sheet-heading">
+      <h2><span>Metode pengujian</span></h2>
       <a class="primary" href="#lab">Coba pengujian</a>
     </div>
     <div class="definition">
       <div class="formula">F(n) = F(n − 1) + F(n − 2)</div>
-      <p>Deret dimulai dari F(0) = 0 dan F(1) = 1. Setiap suku berikutnya adalah jumlah dua suku sebelumnya. Contohnya, F(5) = 3 + 2 = 5.</p>
+      <p>Mulai dari F(0) = 0 dan F(1) = 1. Jumlahkan dua suku terakhir untuk mencari suku berikutnya. Contohnya, F(5) = 3 + 2 = 5.</p>
     </div>
-    <div class="topics" role="group" aria-label="Pilih topik">
-      <label><input type="radio" name="topic" id="iterTopic" checked>Iteratif</label>
-      <label><input type="radio" name="topic" id="recTopic">Rekursif</label>
-      <label><input type="radio" name="topic" id="plotTopic">Grafik</label>
+    <div class="topics" role="group" aria-label="Pilih topik" id="methodSwitch">
+      <button id="iterTopic" aria-pressed="true" aria-controls="iterInfo">Iteratif</button>
+      <button id="recTopic" aria-pressed="false" aria-controls="recInfo">Rekursif</button>
+      <button id="plotTopic" aria-pressed="false" aria-controls="chartInfo">Grafik</button>
+      <span class="marker" aria-hidden="true"></span>
     </div>
     <div class="comparison">
-      <article>
+      <article id="iterInfo">
         <h3 class="dot">Iteratif</h3>
-        <p>Setiap putaran menjumlahkan dua nilai terakhir. Algoritma cukup menyimpan kedua nilai tersebut untuk melanjutkan perhitungan.</p>
+        <p>Setiap putaran menjumlahkan dua suku terakhir. Algoritma cukup menyimpan dua nilai terbaru untuk melanjutkan perhitungan.</p>
         <dl><dt>Waktu</dt><dd>Θ(n)</dd><dt>Ruang tambahan</dt><dd>Θ(1)</dd></dl>
       </article>
-      <article>
+      <article id="recInfo">
         <h3 class="dot rec">Rekursif</h3>
-        <p>Setiap pemanggilan menghitung F(n − 1) dan F(n − 2) tanpa menyimpan hasilnya. Jumlah panggilan tumbuh cepat (φ ≈ 1,618), sehingga n dibatasi hingga 35.</p>
+        <p>Fungsi memanggil F(n − 1) dan F(n − 2) tanpa menyimpan hasilnya. Jumlah panggilan tumbuh sebanding dengan φⁿ (φ ≈ 1,618), sehingga n dibatasi hingga 35.</p>
         <dl><dt>Waktu</dt><dd>Θ(φⁿ)</dd><dt>Ruang tumpukan</dt><dd>Θ(n)</dd></dl>
       </article>
     </div>
-    <div class="reading">
+    <div class="reading" id="chartInfo">
       <h3>Membaca grafik</h3>
-      <p>Sumbu horizontal menunjukkan indeks n, sedangkan sumbu vertikal menunjukkan waktu dalam milidetik. Jika garis berimpit dengan nol, lihat nilai rinci di tabel.</p>
-      <p>Setelah pemanasan, aplikasi mengukur waktu dengan <code>performance.now()</code>. Setiap titik menunjukkan median dari tiga rata-rata waktu per pemanggilan. Hasil dapat berubah sesuai perangkat dan beban sistem.</p>
+      <p>Sumbu horizontal menunjukkan indeks n. Sumbu vertikal menunjukkan waktu dalam milidetik. Jika garis tampak berimpit dengan nol, periksa angkanya di tabel.</p>
+      <p>Setiap titik menunjukkan median dari tiga rata-rata waktu per pemanggilan. Aplikasi mengukurnya dengan performance.now() setelah pemanasan. Beban perangkat dapat memengaruhi hasil.</p>
     </div>
   </section>
 </main>

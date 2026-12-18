@@ -6,6 +6,7 @@
   const presets = document.querySelectorAll('.preset button');
   const format = value => value.toLocaleString('id-ID', { maximumFractionDigits: 8 });
   const time = value => value < 0.000001 ? '< 0,000001' : format(value);
+  const briefTime = value => value < 0.000001 ? time(value) : format(Number(value.toPrecision(4)));
   let results = [];
   let running = false;
 
@@ -110,17 +111,70 @@
     return row;
   }
 
+  // Fit whole rows between the heading and the summary, including after a resize.
+  function paginate(body, pager) {
+    const table = body.closest('table');
+    const box = table.parentElement;
+    const [back, forward] = pager.querySelectorAll('button');
+    const label = pager.querySelector('span');
+    let start = 0, count = 1;
+
+    function layout() {
+      if (!box.clientHeight) return;
+      const total = body.rows.length;
+      const cells = table.tHead.rows[0].cells;
+      const unit = parseFloat(getComputedStyle(cells[0]).fontSize);
+      // Native tables distribute fractional column pixels differently from CSS Grid.
+      if (body === $('rows')) {
+        const edge = i => cells[i].getBoundingClientRect().left;
+        const width = box.getBoundingClientRect().width;
+        $('lab').style.setProperty('--result-column', (edge(2) - edge(0)) / width * 100 + '%');
+        $('lab').style.setProperty('--time-column', (edge(3) - edge(2)) / width * 100 + '%');
+      }
+      const available = box.clientHeight - Math.ceil(unit * 3);
+      const minimum = body === $('population') && box.clientWidth <= 780 ? 4.3 : 2.9;
+      const capacity = Math.max(1, Math.floor(available / (unit * minimum)));
+      // Spread the records evenly so the final page isn't just one extra row.
+      count = total ? Math.ceil(total / Math.ceil(total / capacity)) : 1;
+      start = Math.floor(Math.min(start, Math.max(0, total - 1)) / count) * count;
+      const end = Math.min(start + count, total);
+      const fill = total > 0 && (total >= capacity || end - start > capacity / 2);
+      table.classList.toggle('fill', fill);
+      Array.from(body.rows).forEach((row, i) => {
+        row.hidden = i < start || i >= end;
+        row.classList.toggle('edge', fill && i === end - 1);
+      });
+      label.textContent = total ? 'Baris ' + (start + 1) + '–' + end + ' dari ' + total : 'Belum ada hasil';
+      back.disabled = start === 0;
+      forward.disabled = end === total;
+    }
+
+    function change(step) {
+      start += count * step;
+      layout();
+      enterContent([[body]], step);
+    }
+
+    back.onclick = () => change(-1);
+    forward.onclick = () => change(1);
+    new ResizeObserver(layout).observe(box);
+    return () => { start = 0; layout(); };
+  }
+
+  const resetResults = paginate($('rows'), $('resultsPager'));
+  const resetPopulation = paginate($('population'), $('dataPager'));
+
   function render() {
-    const last = results.at(-1);
+    const last = results[results.length - 1];
     $('lab').removeAttribute('data-return');
     $('index').textContent = 'F(' + last.n + ')';
     $('extent').textContent = last.n ? 'n = 0 – ' + last.n : 'n = 0';
     $('value').textContent = format(last.value);
-    $('iter').textContent = time(last.iter);
-    $('recur').textContent = time(last.recur);
-    $('rows').replaceChildren();
+    $('iter').textContent = briefTime(last.iter);
+    $('recur').textContent = briefTime(last.recur);
+    $('rows').textContent = '';
     for (const r of results) appendRow($('rows'), [r.n, format(r.value), time(r.iter), time(r.recur)]);
-    $('tableWrap').scrollTop = 0;
+    resetResults();
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       for (const id of ['value', 'iter', 'recur']) {
         $(id).animate?.([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
@@ -133,7 +187,7 @@
   function drawGraph() {
     const plot = $('plot');
     const width = plot.clientWidth, height = plot.clientHeight;
-    if (!width || !results.length) return;
+    if (!width || height < 55 || !results.length) return;
     const graph = $('graph');
     const peak = Math.max(...results.flatMap(r => [r.iter, r.recur]), 0.000001);
     const power = 10 ** Math.floor(Math.log10(peak / 4));
@@ -145,7 +199,7 @@
     const y = ms => bottom - ms / (4 * step) * (bottom - top);
     const teal = 'var(--teal)', orange = 'var(--accent)';
     let svg = '<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#d44a24" stop-opacity=".24"/><stop offset="1" stop-color="#d44a24" stop-opacity=".015"/></linearGradient></defs>';
-    svg += '<g fill="#666a64" font-size="12" font-family="monospace"><text x="0" y="10">ms</text>';
+    svg += '<g fill="#666a64" font-size="12"><text x="0" y="10">ms</text>';
     for (let i = 0; i <= 4; i += height < 155 ? 2 : 1) {
       const pos = y(step * i);
       svg += `<path d="M${left} ${pos}H${right}" stroke="#c9c8bf" stroke-dasharray="4 4"/>
@@ -187,11 +241,20 @@
   }
 
   function switchView(table) {
+    if ($('plot').hidden === table) return;
+    if (!table) {
+      $('lab').style.removeProperty('--result-column');
+      $('lab').style.removeProperty('--time-column');
+    }
     $('plot').hidden = table;
+    $('legend').hidden = table;
+    $('resultsPager').hidden = !table;
     $('tableWrap').hidden = !table;
     $('graphBtn').setAttribute('aria-pressed', !table);
     $('tableBtn').setAttribute('aria-pressed', table);
+    moveMarker($('viewSwitch'), true);
     if (!table) drawGraph();
+    enterContent([[table ? $('rows') : $('graph')]], table ? 1 : -1);
   }
 
   function download() {
@@ -200,106 +263,224 @@
     const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'fibonacci-' + (demo ? 'demo-' : '') + results.at(-1).n + '.csv';
+    a.download = 'fibonacci-' + (demo ? 'demo-' : '') + results[results.length - 1].n + '.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   // data.js owns parsing the official source and choosing an index for each record.
+  let sourceData;
   function loadPopulation() {
     const data = window.FibonacciData;
-    $('population').replaceChildren();
+    sourceData = data;
+    $('population').textContent = '';
     $('dataView').hidden = true;
     $('pending').hidden = false;
     if (!Array.isArray(data?.rows) || !data.rows.length) {
-      $('source').textContent = 'Dataset belum tersedia. Halaman ini akan menampilkan data kependudukan setelah tim menghubungkan data.js.';
+      $('source').textContent = 'Data kependudukan belum tersedia.';
       return;
     }
-    $('source').textContent = data.source ? 'Sumber • ' + data.source : 'Sumber belum dicantumkan oleh tim data.';
+    const source = String(data.source || '');
+    const url = source.match(/https?:\/\/\S+$/i);
+    $('source').textContent = source ? 'Sumber · ' + source.replace(/,?\s*https?:\/\/\S+$/i, '') : 'Sumber belum dicantumkan oleh tim data.';
+    if (url) {
+      const link = document.createElement('a');
+      link.href = url[0];
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Buka sumber';
+      $('source').append(' ', link);
+    }
     $('pending').hidden = true;
     $('dataView').hidden = false;
     for (const item of data.rows) {
       if (!item) continue;
       const valid = Number.isInteger(item.n) && item.n >= 0 && item.n <= max;
       const row = appendRow($('population'), [item.region ?? '—', item.year ?? '—',
-        Number.isSafeInteger(item.population) ? format(item.population) : '—', item.n ?? '—']);
+        Number.isSafeInteger(item.population) ? format(item.population) : '—']);
       const cell = row.insertCell();
       if (!valid) {
         cell.textContent = 'n tidak valid';
         continue;
       }
       const button = document.createElement('button');
-      button.textContent = 'Pilih n = ' + item.n;
+      button.textContent = 'n = ' + item.n;
+      button.setAttribute('aria-label', 'Pilih n = ' + item.n + ' untuk ' + item.region + ' tahun ' + item.year);
       button.onclick = () => {
         select(item.n);
         location.hash = 'lab';
         navigate();
-        $('run').focus({ preventScroll: true });
+        if (leaving) leaving.addEventListener('finish', focusRun, { once: true });
+        else focusRun();
       };
       cell.append(button);
     }
+    resetPopulation();
+  }
+
+  function focusRun() {
+    if (activePage === 'lab') $('run').focus({ preventScroll: true });
   }
 
   const pages = ['lab', 'dataset', 'metode'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const navigation = $('navigation');
+  const methodSwitch = $('methodSwitch');
+  const viewSwitch = $('viewSwitch');
+  const ease = 'cubic-bezier(.2,.72,.22,1)';
+  const markerAnimations = new WeakMap();
   let activePage = null;
-  let finishTransition = null;
+  let requestedPage = null;
+  let leaving = null;
+  let entries = [];
+
+  // Stretch the leading edge first, then bring the other end to the label.
+  // Read the current position before cancelling so quick clicks stay continuous.
+  function moveMarker(group, animate = false) {
+    const marker = group.querySelector('.marker');
+    const selected = group.querySelector('[aria-current], [aria-pressed="true"]');
+    if (!marker || !selected || !group.offsetWidth) return;
+    const from = marker.getBoundingClientRect();
+    const base = group.getBoundingClientRect().left;
+    const start = from.left - base;
+    const end = selected.getBoundingClientRect().left - base;
+    const width = selected.getBoundingClientRect().width;
+    const position = (x, size) => 'translateX(' + x + 'px) scaleX(' + size + ')';
+    markerAnimations.get(group)?.cancel();
+    marker.style.transform = position(end, width);
+    if (!animate || reducedMotion.matches || !marker.animate || !from.width || Math.abs(start - end) < 1) return;
+    const bend = Math.min(Math.abs(start - end) * .38, width * .9);
+    const midpoint = (start + end) / 2 - bend / 2;
+    const travel = marker.animate([
+      { transform: position(start, from.width) },
+      { transform: position(midpoint, (from.width + width) / 2 + bend), offset: .47 },
+      { transform: position(end, width) }
+    ], { duration: 460, easing: 'cubic-bezier(.5,.04,.17,1)' });
+    markerAnimations.set(group, travel);
+  }
+
+  function alignMarkers() {
+    [navigation, viewSwitch, methodSwitch].forEach(group => moveMarker(group));
+  }
+
+  function clearEntries() {
+    entries.forEach(animation => animation.cancel());
+    entries = [];
+  }
+
+  // A shared three-beat entrance for every page. Animate content inside the grid.
+  const entrance = {
+    lab: ['h1, h2 span', '.intro p, .actions, .plate, .legend, .pager, #plot, #rows', '.controls > *, .metrics article > *'],
+    dataset: ['h2 span', '.sheet-heading a, #source, #pending h3, .pager', '#pending p, #population'],
+    metode: ['h2 span', '.sheet-heading a, .definition > *, .topics button', '.comparison h3, .comparison p, .comparison dl > *, .reading > *']
+  };
+
+  function enterContent(groups, direction) {
+    clearEntries();
+    if (reducedMotion.matches) return;
+    groups.forEach((elements, index) => {
+      const dx = direction * (14 + index * 4);
+      elements.forEach(el => {
+        if (!el.offsetWidth || !el.animate) return;
+        let frames = [
+          { opacity: 0, transform: 'translate(' + dx + 'px, 6px)' },
+          { opacity: 1, transform: 'translate(0, 0)' }
+        ];
+        if (el.matches('h1, h2 span')) {
+          frames = [
+            { transform: 'translateY(' + direction * 45 + '%)', clipPath: direction > 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)' },
+            { transform: 'none', clipPath: 'inset(0)' }
+          ];
+        } else if (el.matches('tbody')) {
+          frames = [{ opacity: 0 }, { opacity: 1 }];
+        }
+        entries.push(el.animate(frames, { duration: 335, delay: index * 42, easing: ease, fill: 'backwards' }));
+      });
+    });
+  }
+
+  function showPage() {
+    const previous = activePage;
+    const next = requestedPage;
+    const direction = pages.indexOf(next) > pages.indexOf(previous) ? 1 : -1;
+    activePage = next;
+    pages.forEach(id => {
+      $(id).hidden = id !== next;
+      $(id).inert = id !== next;
+    });
+    if (next === 'dataset' && sourceData !== window.FibonacciData) loadPopulation();
+    if (next === 'lab') {
+      if (previous) $('lab').setAttribute('data-return', '');
+      drawGraph();
+    }
+    if (next === 'metode') moveMarker(methodSwitch);
+    if (next === 'lab') moveMarker(viewSwitch);
+    if (previous && previous !== next) {
+      const rows = entrance[next].map(selector => $(next).querySelectorAll(selector));
+      enterContent(rows, direction);
+      if (!reducedMotion.matches && $(next).animate) {
+        entries.push($(next).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 175, easing: ease }));
+      }
+    }
+  }
+
+  function finishExit() {
+    if (leaving) {
+      leaving.onfinish = null;
+      leaving.cancel();
+      leaving = null;
+    }
+    showPage();
+  }
 
   function navigate() {
     const name = location.hash.slice(1);
-    const current = pages.includes(name) ? name : 'lab';
-    if (activePage === current) return;
-
-    // Resolve a previous transition before a rapid click or browser Back.
-    finishTransition?.();
-    const previous = activePage;
-    const incoming = $(current);
-    const outgoing = previous && $(previous);
-    const index = pages.indexOf(current);
-    activePage = current;
-    const moving = outgoing && !reducedMotion.matches && incoming.animate;
-
-    $('navigation').style.setProperty('--offset', (index * 100) + '%');
+    const next = pages.includes(name) ? name : 'lab';
+    if (requestedPage === next) return;
+    requestedPage = next;
     document.querySelectorAll('nav a').forEach(link => {
-      if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + next) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    pages.forEach(id => {
-      $(id).inert = id !== current;
-      $(id).hidden = id !== current && !(moving && id === previous);
-    });
-    if (current === 'dataset') loadPopulation();
-    if (current === 'lab') {
-      if (previous) incoming.setAttribute('data-return', '');
-      drawGraph();
+    moveMarker(navigation, Boolean(activePage));
+    // During an exit only the latest destination matters. Never expose two pages.
+    if (leaving && next === activePage) {
+      leaving.onfinish = null;
+      leaving.reverse();
+      entries.push(leaving);
+      leaving = null;
+      return;
     }
-    if (!moving) return;
-
-    // The next sheet opens from the selected side while the old one recedes.
-    const forward = index > pages.indexOf(previous);
-    const timing = { duration: 380, easing: 'cubic-bezier(.22,.72,.24,1)' };
-    incoming.style.zIndex = '1';
-    const reveal = incoming.animate([
-      { clipPath: forward ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' },
-      { clipPath: 'inset(0 0 0 0)' }
-    ], timing);
-    const retreat = outgoing.animate([
-      { transform: 'translateX(0)', opacity: 1 },
-      { transform: forward ? 'translateX(-3%)' : 'translateX(3%)', opacity: .55 }
-    ], { ...timing, fill: 'forwards' });
-
-    finishTransition = () => {
-      reveal.onfinish = null;
-      outgoing.hidden = true;
-      incoming.style.zIndex = '';
-      retreat.cancel();
-      reveal.cancel();
-      finishTransition = null;
-    };
-    reveal.onfinish = finishTransition;
+    if (leaving) return;
+    if (!activePage || reducedMotion.matches || !$(activePage).animate) {
+      showPage();
+      return;
+    }
+    leaving = $(activePage).animate([
+      { opacity: 1 }, { opacity: 0 }
+    ], { duration: 145, easing: 'cubic-bezier(.4,0,.75,.5)', fill: 'forwards' });
+    leaving.onfinish = finishExit;
   }
 
-  reducedMotion.addEventListener?.('change', () => finishTransition?.());
+  const topics = { iterTopic: 'iterInfo', recTopic: 'recInfo', plotTopic: 'chartInfo' };
+  for (const [id, panel] of Object.entries(topics)) {
+    $(id).onclick = () => {
+      const previous = $('metode').getAttribute('data-topic');
+      if (previous === id) return;
+      $('metode').setAttribute('data-topic', id);
+      for (const key of Object.keys(topics)) $(key).setAttribute('aria-pressed', key === id);
+      moveMarker(methodSwitch, true);
+      const ids = Object.keys(topics);
+      enterContent([$(panel).querySelectorAll('h3, p, dl > *')], ids.indexOf(id) > ids.indexOf(previous) ? 1 : -1);
+    };
+  }
+  const markerObserver = new ResizeObserver(changes => changes.forEach(({ target }) => moveMarker(target)));
+  [navigation, viewSwitch, methodSwitch].forEach(el => markerObserver.observe(el));
+  reducedMotion.addEventListener?.('change', () => {
+    clearEntries();
+    if (leaving) finishExit();
+    alignMarkers();
+  });
 
   $('number').oninput = e => select(e.target.valueAsNumber, false);
   $('range').oninput = e => select(e.target.valueAsNumber);
@@ -347,6 +528,7 @@
   }
 
   select(30);
+  loadPopulation();
   navigate();
 
   run();
